@@ -19,16 +19,16 @@
     "second": "je le traduis",
     "last": "en site web.",
     "portrait": "Portrait de Cyril De Graeve en noir et blanc. Un homme marche sur la plage, d’un verre de ses lunettes à l’autre, puis sur une pellicule. Au-dessus, les pages d’un livre se changent en onde numérique.",
-    "intro": "Moi, c’est <name>Cyril De Graeve</name>, développeur web freelance à Paris. Je crée des sites et des applications sur mesure pour les indépendants et les entreprises, notamment dans la culture et la tech.",
+    "intro": "Moi, c’est <name>Cyril De Graeve</name>, développeur web freelance à Paris. Je crée des sites et des applications sur mesure pour les indépendants et les entreprises. Avant de coder, je pose beaucoup de questions. Un vieux réflexe de journaliste.",
     "cta": "Parlons de ton projet",
     "explore": "Voir mes réalisations"
   },
   "HardSkills": {
     "title": "CE QUE JE FAIS",
-    "hook1": "Qu’est-ce que tes clients viennent faire sur ton site ?",
-    "body1": "Découvrir ton travail, demander un devis, trouver la bonne édition d’un livre… On part de là pour décider quoi montrer et comment guider tes visiteurs.",
-    "hook2": "Et toi, une fois le site en ligne ?",
-    "body2": "Je te donne la main sur ce qui change souvent : publier une nouveauté, modifier un prix ou préparer une newsletter.",
+    "hook1": "Que viennent faire les gens sur ton site ?",
+    "body1": "Réserver une table, prendre rendez-vous avec un thérapeute, consulter le programme d’un festival, demander une démo… On construit ton site autour de ces besoins.",
+    "hook2": "Et toi, qu’aimerais-tu faire plus simplement ?",
+    "body2": "Relancer un devis, partager une galerie photo privée, publier un catalogue de livres rares et anciens, préparer une newsletter… Je crée des outils adaptés à ta façon de travailler.",
     "services": {
       "showcase": "Site vitrine",
       "shop": "Boutique en ligne",
@@ -38,12 +38,12 @@
       "search": "Référencement"
     },
     "examples": {
-      "showcase": "Un visiteur découvre ton activité, regarde tes réalisations et te demande un devis sans avoir à chercher comment te joindre.",
-      "shop": "Tu mets une pièce unique en vente. Dès qu’un client la paie, elle passe en « vendu » dans ton catalogue.",
-      "redesign": "Tes clients apprécient ta vitrine, mais peinent à trouver un ouvrage sur mobile ? Je retravaille la recherche et la navigation en gardant ton identité visuelle.",
-      "tools": "Tu prépares un envoi de catalogues papier. Tu sélectionnes les destinataires, imprimes les étiquettes et retrouves l’historique des envois au même endroit.",
-      "writing": "À partir de nos échanges, je rédige une page qui explique ton offre avec tes mots et répond aux questions qu’on te pose le plus souvent.",
-      "search": "Je pars des mots que tes clients emploient pour te trouver. Je travaille les titres, le contenu et les liens entre tes pages pour que les moteurs de recherche les comprennent."
+      "showcase": "Tu fabriques des meubles sur mesure ? On montre tes réalisations, les matériaux que tu travailles et ta façon de faire. Pour demander un devis, tes clients peuvent joindre un croquis et les dimensions de la pièce.",
+      "shop": "Tu vends en boutique et en ligne ? Tes clients voient ce qui est en stock, choisissent la livraison ou le retrait sur place et règlent leur commande sur le site.",
+      "redesign": "Le programme de ta salle de spectacle est illisible sur un téléphone ? Je garde ton identité visuelle et je revois le parcours, des prochaines dates jusqu’à la billetterie.",
+      "tools": "Une demande de devis arrive par le site. Tu la retrouves dans un tableau partagé avec ton équipe, avec le nom de la personne qui s’en occupe et la date de la prochaine relance.",
+      "writing": "Ton logiciel fait vingt choses. Par laquelle commencer ? Je pars d’un problème que tes clients connaissent et je raconte, avec tes mots, comment ton produit le résout.",
+      "search": "Tes clients cherchent quelqu’un pour réparer leur vélo près de chez eux. Je t’aide à préciser sur ton site ce que tu répares, à quel prix et dans quel quartier, avec les mots qu’ils emploient."
     }
   },
   "Projects": {
@@ -70,9 +70,9 @@
     "items": {
       "lamort": {
         "title": "Librairie Anne Lamort",
-        "service": "Librairie ancienne · Boutique en ligne et gestion des catalogues",
-        "desc": "La librairie voulait vendre ses livres anciens en ligne tout en continuant à envoyer ses catalogues papier. J’ai créé sa boutique et repris ses notices, ses photos et ses 5 779 fiches clients dans un nouvel outil de gestion.",
-        "result": "Pour chaque catalogue imprimé, les libraires choisissent les destinataires, préparent les étiquettes et retrouvent les envois passés dans la fiche de chaque client.",
+        "service": "Librairie ancienne · Boutique en ligne et suivi client",
+        "desc": "Comment ouvrir une boutique en ligne sans perdre des années de relations avec ses clients ? J’ai créé le site de la librairie et repris ses 5 779 fiches clients, ses descriptions de livres et ses photos dans un nouvel outil de gestion.",
+        "result": "L’équipe choisit à qui envoyer chaque catalogue papier, prépare les étiquettes et retrouve l’historique des envois sur chaque fiche client.",
         "screens": [
           "Catalogue des livres anciens",
           "Fiche de L’Argent et le Travail de Tolstoï",
@@ -82,7 +82,7 @@
       "bourbon": {
         "title": "Hugues de Bourbon",
         "service": "Livres rares et objets d’art · Vente et expertise en ligne",
-        "desc": "Les collectionneurs peuvent feuilleter le catalogue, examiner une reliure en détail et acheter une pièce unique. Ils peuvent aussi envoyer les photos d’un objet pour demander une expertise.",
+        "desc": "Hugues vend des pièces uniques et propose aussi un service d’expertise. J’ai réuni les deux sur un même site : on peut y acheter une œuvre ou lui envoyer les photos d’un objet à faire estimer.",
         "result": "Une fois le paiement confirmé, le site indique automatiquement que la pièce est vendue. Hugues peut aussi choisir les nouveautés à mettre en vitrine ou à présenter dans sa newsletter.",
         "screens": [
           "Dernières acquisitions",
@@ -93,7 +93,7 @@
       "kefir": {
         "title": "Numéro K",
         "service": "Kéfir artisanal · Enchères en ligne",
-        "desc": "Une nouvelle édition de kéfir chaque semaine, vendue aux enchères. J’ai créé le site où les membres suivent le prix et déposent leurs offres, ainsi que l’outil qui permet à l’équipe de préparer chaque vente.",
+        "desc": "Chez Numéro K, le prix d’une bouteille de kéfir se décide aux enchères. J’ai conçu le site où les membres suivent la vente et déposent leurs offres. L’équipe y prépare aussi la prochaine enchère.",
         "result": "Même si deux personnes enchérissent au même instant, le site départage leurs offres et clôt la vente à l’heure prévue.",
         "screens": [
           "Accueil et enchère de la semaine",
@@ -115,7 +115,7 @@
       "clairios": {
         "title": "Clairios",
         "service": "Services informatiques · Site vitrine",
-        "desc": "Comment protéger ses données ? Qui appeler en cas de panne ? J’ai organisé le site autour des questions que se posent les dirigeants de petites entreprises.",
+        "desc": "« Qui appeler si ma messagerie tombe en panne ? » Pour présenter les services informatiques de Clairios, j’ai organisé le site autour des questions que se posent les dirigeants d’entreprise.",
         "result": "Chaque visiteur peut repérer les services qui le concernent et contacter l’équipe depuis son téléphone comme depuis son bureau.",
         "screens": [
           "Accueil et offres d’infogérance",
@@ -156,6 +156,17 @@
           "Choix du format de rédaction"
         ]
       },
+      "homeMovies": {
+        "title": "Home Movies",
+        "service": "Cinéma · Catalogue interactif et moteur de recherche",
+        "desc": "Comment retrouver un film dont on a oublié le titre ? J’ai créé Home Movies pour explorer ma collection personnelle de plus de 6 000 films.",
+        "result": "Tu te souviens que c’était un Hitchcock avec James Stewart ? En croisant ces deux noms, tu retrouves les quatre films qu’ils ont tournés ensemble. Tu peux aussi explorer la collection par pays grâce à un graphique interactif.",
+        "screens": [
+          "Accueil de Home Movies et aperçu de la collection",
+          "Recherche croisée : les quatre films d’Alfred Hitchcock avec James Stewart",
+          "Répartition des films de la collection par pays"
+        ]
+      },
       "lps": {
         "title": "Librairie Pierre Saunier",
         "service": "Livres anciens et modernes · Refonte et vente en ligne",
@@ -187,17 +198,6 @@
           "Ajout d’une étiquette à une tâche",
           "Étiquette correspondante dans Jira",
           "Navigation dans l’espace de travail"
-        ]
-      },
-      "hyperfree": {
-        "title": "Hyper-Free",
-        "service": "Services indépendants · Rédaction et site bilingue",
-        "desc": "Pour présenter des offres de création de sites et de rédaction, j’ai conçu le parcours de lecture et écrit les textes en français et en anglais.",
-        "result": "Les visiteurs peuvent comparer les prestations, voir ce que chacune comprend et choisir celle qui correspond à leur projet.",
-        "screens": [
-          "Présentation de Cyril",
-          "Offre de refonte et de rédaction",
-          "Comparatif des trois formules"
         ]
       }
     },
@@ -261,31 +261,31 @@
       },
       "content": {
         "title": "Les mots",
-        "desc": "Vingt ans de journalisme, ça sert aussi pour ton site.",
-        "example": "Je t’aide à choisir les bons exemples, à structurer les pages et à expliquer ton métier dans les mots de tes clients."
+        "desc": "On trouve les mots justes pour parler de ton travail.",
+        "example": "En vingt ans de journalisme, j’ai appris à poser une question toute simple : « Tu peux me donner un exemple ? » C’est souvent là qu’on trouve la première phrase de ton site."
       },
       "preview": {
         "title": "Les essais",
-        "desc": "Tu testes les pages au fil du projet.",
-        "example": "On essaie un vrai parcours sur téléphone et sur ordinateur : trouver un produit, l’ajouter au panier, passer commande."
+        "desc": "Tu essaies le site au fil du projet.",
+        "example": "On se met à la place d’un client qui réserve un créneau depuis son téléphone. Puis on passe de ton côté pour vérifier comment la réservation apparaît dans ton agenda."
       },
       "migration": {
         "title": "Tes données",
-        "desc": "Tu as déjà un site, un catalogue ou un fichier clients ?",
-        "example": "On identifie les données à reprendre et on vérifie ensemble que les textes, les photos et les références sont à leur place."
+        "desc": "Tu as déjà un site, des photos ou un fichier clients ?",
+        "example": "On choisit ce qu’on garde. Je transfère les contenus et on vérifie ensemble que les bonnes photos illustrent chaque projet et que les coordonnées de tes clients sont complètes."
       },
       "handover": {
         "title": "À toi la main",
         "desc": "On fait ensemble les gestes du quotidien.",
-        "example": "Tu publies par exemple ta première fiche produit avec moi pour pouvoir ajouter les suivantes sans m’appeler."
+        "example": "On publie ensemble la première date de ta tournée ou ta nouvelle grille de tarifs. La prochaine fois, tu sauras le faire sans m’appeler."
       }
     },
     "intro": "Du premier échange à la prise en main du site, voici comment on avance ensemble. Ouvre une étape pour voir un exemple."
   },
   "Contact": {
     "title": "CONTACT",
-    "question": "Tu pars de zéro ou tu as déjà un site ?",
-    "intro": "Dis-moi ce que tu aimerais créer ou changer, pour qui et dans quel délai. Si tu as un lien à me montrer, ajoute-le à ton message.",
+    "question": "Qu’est-ce que tu as en tête ?",
+    "intro": "Pas besoin d’un cahier des charges. Raconte-moi ce que tu fais, ce que tu aimerais changer ou lancer, et pour quand. Si tu as déjà un site, glisse-moi le lien.",
     "copy": "Copier l’adresse e-mail",
     "copied": "Adresse copiée",
     "copyError": "Copie impossible. Sélectionne l’adresse pour la copier.",
