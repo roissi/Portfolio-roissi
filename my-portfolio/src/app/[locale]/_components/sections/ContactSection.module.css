@@ -1,0 +1,129 @@
+.contact {
+  --chapter-color: var(--color-orange);
+  --orange-ink: #ad3b05;
+  --action: #ff7942;
+  width: var(--studio-width);
+  margin-inline: auto;
+  padding-block: calc(var(--masthead) + 2.5rem) clamp(4rem, 7vw, 7rem);
+}
+:global(.dark) .contact {
+  --chapter-color: #ff7942;
+  --orange-ink: #ff905f;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: min(7vw, 6rem);
+  align-items: start;
+}
+.layout h3 {
+  max-width: 20ch;
+  font: 520 clamp(2.15rem, 3.8vw, 3.7rem) / 1.06 var(--font-body);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.intro {
+  margin-top: 1.3rem;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 370;
+  color: color-mix(in srgb, currentColor 86%, transparent);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.direct {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 0.85rem;
+  margin-top: 1.6rem;
+  color: var(--orange-ink);
+}
+.direct a {
+  font-size: clamp(1.2rem, 2.15vw, 1.88rem);
+  font-weight: 520;
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.direct a:hover {
+  text-decoration-thickness: 2px;
+}
+.direct button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  cursor: pointer;
+  transition:
+    background-color 200ms,
+    color 200ms;
+}
+.direct button:hover {
+  color: var(--color-ink);
+  background: var(--action);
+  border-color: var(--action);
+}
+.direct button svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.direct span {
+  width: 100%;
+  min-height: 1.9rem;
+  padding-top: 0.35rem;
+  font-size: 0.96rem;
+}
+.trust {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+.trust li {
+  --tone: #ffa557;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.25rem;
+  background:
+    linear-gradient(90deg, var(--tone) 65%, transparent),
+    radial-gradient(#732b0f40 1px, transparent 1.5px) right / 5px 5px,
+    var(--tone);
+  color: var(--color-ink);
+  font-size: clamp(1rem, 1.32vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.trust li + li {
+  --tone: #ff793e;
+}
+.trust svg {
+  width: 1.42rem;
+  height: 1.42rem;
+  flex: none;
+  stroke-width: 1.8;
+}
+@media (width < 56rem) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+  .layout h3 {
+    max-width: 24ch;
+    font-size: clamp(1.95rem, 6vw, 2.8rem);
+  }
+  .direct {
+    column-gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .direct a {
+    font-size: clamp(1rem, 5.3vw, 1.6rem);
+  }
+  .trust li {
+    padding: 0.85rem 1rem;
+  }
+}

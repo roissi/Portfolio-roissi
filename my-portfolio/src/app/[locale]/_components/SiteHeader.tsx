@@ -1,247 +1,193 @@
 "use client";
 
-import { useTranslations, useLocale } from "next-intl";
-import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { useTheme } from "next-themes";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
+import { LuArrowUpRight, LuMoon, LuSun } from "react-icons/lu";
+import styles from "./SiteHeader.module.css";
 
-function NavButton({
-  href,
-  label,
-  bg,
-  hoverBg,
-  onClick,
-}: {
-  href: string;
-  label: string;
-  bg: string;
-  hoverBg: string;
-  onClick?: () => void;
-}) {
-  return (
-    <a
-      href={href}
-      onClick={onClick}
-      className={[
-        "rounded-xl px-4 py-2 font-semibold tracking-wide transition-transform",
-        "hover:scale-[1.03] active:scale-[0.99]",
-        bg,
-        hoverBg,
-        "text-ink",
-      ].join(" ")}
-    >
-      {label}
-    </a>
-  );
-}
+const sections = [
+  { key: "hardSkills", id: "hard-skills" },
+  { key: "projects", id: "projects" },
+  { key: "testimonials", id: "testimonials" },
+  { key: "game", id: "game" },
+  { key: "softSkills", id: "soft-skills" },
+  { key: "contact", id: "contact" },
+] as const;
 
-function BurgerIcon({ open }: { open: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden
-      className="h-6 w-6"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-    >
-      {open ? (
-        <>
-          <path d="M6 6l12 12" />
-          <path d="M18 6L6 18" />
-        </>
-      ) : (
-        <>
-          <path d="M4 7h16" />
-          <path d="M4 12h16" />
-          <path d="M4 17h16" />
-        </>
-      )}
-    </svg>
-  );
+function useCurrentSection() {
+  const [active, setActive] = useState("home");
+
+  useEffect(() => {
+    const targets = sections.map(({ id }) => document.getElementById(id));
+    // Sections can change height when visitors browse the portfolio.
+    function update() {
+      const threshold = window.innerHeight * 0.28;
+      const atEnd =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2;
+      const current = targets.findLast(
+        (el) => el && el.getBoundingClientRect().top <= threshold,
+      );
+      setActive(atEnd ? "contact" : (current?.id ?? "home"));
+    }
+
+    const observer = new ResizeObserver(update);
+    targets.forEach((element) => {
+      if (element) observer.observe(element);
+    });
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return active;
 }
 
 export function SiteHeader() {
   const t = useTranslations("Nav");
   const locale = useLocale();
+  const nextLocale = locale === "fr" ? "en" : "fr";
   const router = useRouter();
   const pathname = usePathname();
-
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const active = useCurrentSection();
+
   const [mobileOpen, setMobileOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => setMounted(true), []);
-
-  const nextLocale = locale === "fr" ? "en" : "fr";
-
-  function switchLocale() {
-    router.replace(pathname, { locale: nextLocale });
+  function closeMobile() {
     setMobileOpen(false);
   }
 
-  function toggleTheme() {
-    if (!mounted) return;
-    setTheme(theme === "dark" ? "light" : "dark");
-  }
+  useEffect(() => {
+    if (!mobileOpen) return;
 
-  const closeMobile = useCallback(() => setMobileOpen(false), []);
+    function closeOutside(event: Event) {
+      if (
+        event.target instanceof Node &&
+        !header.current?.contains(event.target)
+      ) {
+        closeMobile();
+      }
+    }
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        closeMobile();
+        menuButton.current?.focus();
+      }
+    }
+
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    desktop.addEventListener("change", closeMobile);
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      desktop.removeEventListener("change", closeMobile);
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileOpen]);
+
+  const links = sections.map(({ key, id }) => (
+    <a
+      key={id}
+      href={`#${id}`}
+      className={styles.navLink}
+      aria-current={active === id ? "location" : undefined}
+      onClick={closeMobile}
+    >
+      {t(key)}
+    </a>
+  ));
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <div className="bg-paper/90 dark:bg-ink/80 backdrop-blur border-b border-black/10 dark:border-white/10">
-        <div className="container-page flex items-center justify-between gap-3 py-4">
-          <div className="flex items-baseline gap-3 min-w-0">
-            <Link
-              href="/"
-              className="font-extrabold tracking-tight text-2xl"
-              onClick={closeMobile}
-            >
-              Cyril
-            </Link>
-            {/* sur mobile, on évite que ça force la largeur */}
-            <span className="opacity-70 text-xl sm:text-2xl truncate">
-              — portfolio
-            </span>
-          </div>
-
-          {/* desktop */}
-          <nav className="hidden md:flex items-center text-sm lg:text-lg gap-3">
-            <NavButton
-              href="#hard-skills"
-              label={t("hardSkills")}
-              bg="bg-banana"
-              hoverBg="hover:bg-[#f0f25a]"
-            />
-            <NavButton
-              href="#projects"
-              label={t("projects")}
-              bg="bg-sky"
-              hoverBg="hover:bg-[#8fdbf2]"
-            />
-            <NavButton
-              href="#testimonials"
-              label={t("testimonials")}
-              bg="bg-violet"
-              hoverBg="hover:bg-[#8b5cf6]"
-            />
-            <NavButton
-              href="#game"
-              label={t("game")}
-              bg="bg-pink"
-              hoverBg="hover:bg-[#ed809a]"
-            />
-            <NavButton
-              href="#soft-skills"
-              label={t("softSkills")}
-              bg="bg-mint"
-              hoverBg="hover:bg-[#51d695]"
-            />
-            <NavButton
-              href="#contact"
-              label={t("contact")}
-              bg="bg-orange"
-              hoverBg="hover:bg-[#f58445]"
-            />
-          </nav>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={switchLocale}
-              className="rounded-xl px-3 py-2 font-bold tracking-wide bg-black/10 dark:bg-white/10 hover:scale-[1.03] transition-transform"
-              aria-label={t("switchLocale")}
-            >
-              {locale === "fr" ? "EN" : "FR"}
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="rounded-xl px-3 py-2 bg-black/10 dark:bg-white/10 hover:scale-[1.03] transition-transform"
-              aria-label={t("toggleTheme")}
-            >
-              {mounted ? (theme === "dark" ? "☀️" : "🌙") : "…"}
-            </button>
-
-            {/* mobile toggle */}
-            <button
-              type="button"
-              onClick={() => setMobileOpen((v) => !v)}
-              className={[
-                "md:hidden",
-                "rounded-xl px-3 py-2",
-                "bg-black/10 dark:bg-white/10",
-                "hover:scale-[1.03] transition-transform",
-              ].join(" ")}
-              aria-label={mobileOpen ? t("closeMenu") : t("openMenu")}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-nav"
-            >
-              <BurgerIcon open={mobileOpen} />
-            </button>
-          </div>
-        </div>
-
-        {/* mobile accordion (fix “on voit un bout”) */}
-        <div
-          id="mobile-nav"
-          className={[
-            "md:hidden container-page",
-            "overflow-hidden", // <- IMPORTANT : rien ne dépasse
-            "grid transition-[grid-template-rows] duration-300 ease-out",
-            mobileOpen ? "grid-rows-[1fr] pb-4" : "grid-rows-[0fr] pb-0",
-            mobileOpen ? "pointer-events-auto" : "pointer-events-none",
-          ].join(" ")}
+    <header ref={header} className={styles.header}>
+      <div className={styles.bar}>
+        <a
+          href="#home"
+          aria-label={t("home")}
+          onClick={closeMobile}
+          className={styles.logo}
+          aria-current={active === "home" ? "location" : undefined}
         >
-          {/* plus de pb ici */}
-          <div className="min-h-0">
-            <div className="grid grid-cols-3 place-items-center gap-2">
-              <NavButton
-                href="#hard-skills"
-                label={t("hardSkills")}
-                bg="bg-banana"
-                hoverBg="hover:bg-[#f0f25a]"
-                onClick={closeMobile}
-              />
-              <NavButton
-                href="#projects"
-                label={t("projects")}
-                bg="bg-sky"
-                hoverBg="hover:bg-[#8fdbf2]"
-                onClick={closeMobile}
-              />
-              <NavButton
-                href="#testimonials"
-                label={t("testimonials")}
-                bg="bg-violet"
-                hoverBg="hover:bg-[#8b5cf6]"
-                onClick={closeMobile}
-              />
-              <NavButton
-                href="#game"
-                label={t("game")}
-                bg="bg-pink"
-                hoverBg="hover:bg-[#ed809a]"
-                onClick={closeMobile}
-              />
-              <NavButton
-                href="#soft-skills"
-                label={t("softSkills")}
-                bg="bg-mint"
-                hoverBg="hover:bg-[#51d695]"
-                onClick={closeMobile}
-              />
-              <NavButton
-                href="#contact"
-                label={t("contact")}
-                bg="bg-orange"
-                hoverBg="hover:bg-[#f58445]"
-                onClick={closeMobile}
-              />
-            </div>
-          </div>
+          <svg
+            width="76"
+            height="32"
+            viewBox="0 0 76 32"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="4.5"
+            aria-hidden="true"
+          >
+            <path d="M17 10.5a8.5 8.5 0 1 0 0 11" />
+            <path d="M22 7.5h6a8.5 8.5 0 0 1 0 17h-6z" />
+            <path d="M56.5 10.5A8.5 8.5 0 1 0 57 21v-4h-7" />
+            <path d="M73 2 62 30" stroke="var(--brand-green)" />
+          </svg>
+          <span>
+            Cyril <span>De Graeve</span>
+          </span>
+        </a>
+        <nav className={styles.desktop} aria-label={t("navigation")}>
+          {links}
+        </nav>
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.language}
+            onClick={() => {
+              closeMobile();
+              router.replace(pathname, { locale: nextLocale });
+            }}
+            aria-label={`${nextLocale.toUpperCase()} · ${t("switchLocale")}`}
+          >
+            {nextLocale.toUpperCase()}
+          </button>
+          <button
+            type="button"
+            className={styles.mode}
+            aria-label={t("toggleTheme")}
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          >
+            <LuSun aria-hidden className="hidden dark:block" />
+            <LuMoon aria-hidden className="dark:hidden" />
+          </button>
+          <a
+            className={styles.contact}
+            href="#contact"
+            onClick={closeMobile}
+            aria-current={active === "contact" ? "location" : undefined}
+          >
+            {t("contact")} <LuArrowUpRight aria-hidden strokeWidth={2.5} />
+          </a>
+          <button
+            ref={menuButton}
+            type="button"
+            className={styles.burger}
+            aria-label={mobileOpen ? t("closeMenu") : t("openMenu")}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
+            onClick={() => setMobileOpen(!mobileOpen)}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
+      </div>
+      <div id="mobile-nav" className={styles.panel} inert={!mobileOpen}>
+        <div>
+          <nav aria-label={t("navigation")}>{links}</nav>
         </div>
       </div>
     </header>

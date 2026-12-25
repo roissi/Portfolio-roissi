@@ -1,15 +1,13 @@
 "use client";
 
-import { useMemo, useState, useCallback, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { SectionTitle } from "../SectionTitle";
+import { LuRotateCcw } from "react-icons/lu";
+import styles from "./GameSection.module.css";
 
 type Cell = "" | "X" | "O";
-type Winner = "X" | "O" | "Draw" | null;
 
-const WIN: number[][] = [
+const lines = [
   [0, 1, 2],
   [3, 4, 5],
   [6, 7, 8],
@@ -20,304 +18,166 @@ const WIN: number[][] = [
   [2, 4, 6],
 ];
 
-function checkWinner(grid: Cell[]): Winner {
-  for (const [a, b, c] of WIN) {
-    if (grid[a] && grid[a] === grid[b] && grid[a] === grid[c]) return grid[a];
-  }
-  if (!grid.includes("")) return "Draw";
-  return null;
-}
-
-/**
- * Case stylée façon "Square" old version :
- * - vide : bouton rose
- * - joué : fond ink/paper + image X/O selon mode (dark/light)
- */
-function Square({
-  value,
-  onClick,
-  disabled,
-}: {
-  value: Cell;
-  onClick: () => void;
-  disabled: boolean;
-}) {
-  const isEmpty = value === "";
-
-  const xLight = "/Xl.png";
-  const xDark = "/X.png";
-  const oLight = "/Ol.png";
-  const oDark = "/O.png";
-
-  return (
-    <motion.button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      whileHover={disabled ? undefined : { scale: 1.03 }}
-      whileTap={disabled ? undefined : { scale: 0.98 }}
-      className={[
-        "relative grid place-items-center",
-        // ⬇️ PLUS GROS
-        "h-24 w-24 sm:h-28 sm:w-28",
-        "rounded-2xl",
-        "transition-all",
-        "disabled:opacity-60 disabled:cursor-not-allowed",
-        isEmpty
-          ? [
-              "bg-pink text-ink",
-              "shadow-[0_12px_34px_rgba(247,59,104,0.28)]",
-              "hover:brightness-[1.03]",
-            ].join(" ")
-          : [
-              "bg-ink/90 dark:bg-paper/90",
-              "shadow-[0_12px_30px_rgba(0,0,0,0.20)]",
-            ].join(" "),
-      ].join(" ")}
-      aria-label={value ? `Case ${value}` : "Case vide"}
-    >
-      {/* petit gloss */}
-      <span
-        aria-hidden
-        className={[
-          "pointer-events-none absolute inset-0 rounded-2xl",
-          isEmpty
-            ? "bg-gradient-to-b from-white/35 to-transparent"
-            : "bg-gradient-to-b from-white/20 to-transparent",
-        ].join(" ")}
-      />
-
-      {/* contenu */}
-      {value === "X" && (
-        <div className="relative h-12 w-12 sm:h-14 sm:w-14">
-          <Image
-            src={xLight}
-            alt="X"
-            fill
-            className="object-contain dark:hidden"
-            sizes="72px"
-            priority={false}
-          />
-          <Image
-            src={xDark}
-            alt="X"
-            fill
-            className="hidden object-contain dark:block"
-            sizes="72px"
-            priority={false}
-          />
-        </div>
-      )}
-
-      {value === "O" && (
-        <div className="relative h-12 w-12 sm:h-14 sm:w-14">
-          <Image
-            src={oLight}
-            alt="O"
-            fill
-            className="object-contain dark:hidden"
-            sizes="72px"
-            priority={false}
-          />
-          <Image
-            src={oDark}
-            alt="O"
-            fill
-            className="hidden object-contain dark:block"
-            sizes="72px"
-            priority={false}
-          />
-        </div>
-      )}
-
-      {/* état vide : petit point subtil */}
-      {isEmpty && (
-        <span
-          aria-hidden
-          className="h-2.5 w-2.5 rounded-full bg-ink/25 dark:bg-ink/30"
-        />
-      )}
-    </motion.button>
+function winningLine(grid: Cell[]) {
+  return lines.find(
+    ([a, b, c]) => grid[a] && grid[a] === grid[b] && grid[a] === grid[c],
   );
 }
 
-function StatusPill({
-  children,
-  tone = "pink",
-}: {
-  children: React.ReactNode;
-  tone?: "pink" | "neutral";
-}) {
+function minimax(
+  grid: Cell[],
+  depth: number,
+  maximizing: boolean,
+): { score: number; move: number } {
+  const line = winningLine(grid);
+  if (line) {
+    return { score: grid[line[0]] === "O" ? 10 - depth : depth - 10, move: -1 };
+  }
+  if (!grid.includes("")) return { score: 0, move: -1 };
+
+  let best = maximizing ? -Infinity : Infinity;
+  let move = -1;
+  for (let i = 0; i < grid.length; i++) {
+    if (grid[i]) continue;
+    grid[i] = maximizing ? "O" : "X";
+    const { score } = minimax(grid, depth + 1, !maximizing);
+    grid[i] = "";
+    if (maximizing ? score > best : score < best) {
+      best = score;
+      move = i;
+    }
+  }
+  return { score: best, move };
+}
+
+function Mark({ value }: { value: "X" | "O" }) {
   return (
-    <div
-      className={[
-        "inline-flex items-center gap-2",
-        "rounded-full px-4 py-2",
-        "text-sm font-bold tracking-wide",
-        tone === "pink"
-          ? "bg-pink/25 text-pink dark:bg-pink/20"
-          : "bg-black/10 dark:bg-white/10",
-      ].join(" ")}
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 60 60"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="8"
+      strokeLinecap="round"
     >
-      <span
-        aria-hidden
-        className={[
-          "h-2 w-2 rounded-full",
-          tone === "pink" ? "bg-pink" : "bg-ink/40 dark:bg-paper/40",
-        ].join(" ")}
-      />
-      {children}
-    </div>
+      {value === "O" ? (
+        <circle cx="30" cy="30" r="22" pathLength="1" />
+      ) : (
+        <>
+          <path d="M10 10 50 50" pathLength="1" />
+          <path d="M50 10 10 50" pathLength="1" />
+        </>
+      )}
+    </svg>
   );
 }
 
 export function GameSection() {
   const t = useTranslations("Game");
-
-  const [grid, setGrid] = useState<Cell[]>(Array(9).fill(""));
-  const [winner, setWinner] = useState<string | null>(null);
-  const [isPlayerTurn, setIsPlayerTurn] = useState(true);
-
-  const minimax = useCallback(
-    (
-      g: Cell[],
-      depth: number,
-      maximizing: boolean,
-    ): { score: number; move: number | null } => {
-      const w = checkWinner(g);
-      if (w === "O") return { score: 10 - depth, move: null };
-      if (w === "X") return { score: depth - 10, move: null };
-      if (w === "Draw") return { score: 0, move: null };
-
-      if (maximizing) {
-        let best = -Infinity;
-        let bestMove: number | null = null;
-        for (let i = 0; i < 9; i++) {
-          if (g[i] !== "") continue;
-          g[i] = "O";
-          const { score } = minimax(g, depth + 1, false);
-          g[i] = "";
-          if (score > best) {
-            best = score;
-            bestMove = i;
-          }
-        }
-        return { score: best, move: bestMove };
-      } else {
-        let best = Infinity;
-        let bestMove: number | null = null;
-        for (let i = 0; i < 9; i++) {
-          if (g[i] !== "") continue;
-          g[i] = "X";
-          const { score } = minimax(g, depth + 1, true);
-          g[i] = "";
-          if (score < best) {
-            best = score;
-            bestMove = i;
-          }
-        }
-        return { score: best, move: bestMove };
-      }
-    },
-    [],
-  );
+  const [grid, setGrid] = useState<Cell[]>(() => Array(9).fill(""));
+  const board = useRef<HTMLDivElement>(null);
+  const reset = useRef<HTMLButtonElement>(null);
+  const line = winningLine(grid);
+  const moves = grid.filter(Boolean).length;
+  const finished = !!line || moves === 9;
+  const thinking = !finished && moves % 2 === 1;
+  const status = line
+    ? t(grid[line[0]] === "X" ? "win" : "fail")
+    : t(finished ? "draw" : thinking ? "myTurn" : "yourTurn");
 
   useEffect(() => {
-    if (winner) return;
-    if (isPlayerTurn) return;
-    if (!grid.includes("")) return;
-
+    if (!thinking) return;
     const timer = setTimeout(() => {
-      const g = [...grid];
-
-      const move = g.every((c) => c === "")
-        ? Math.floor(Math.random() * 9)
-        : minimax(g, 0, true).move;
-
-      if (move == null) return;
-
-      g[move] = "O";
-      setGrid(g);
-
-      const w = checkWinner(g);
-      if (w === "O") setWinner(t("fail"));
-      else if (w === "Draw") setWinner(t("draw"));
-      setIsPlayerTurn(true);
+      const next = [...grid];
+      const { move } = minimax(next, 0, true);
+      next[move] = "O";
+      setGrid(next);
     }, 450);
-
     return () => clearTimeout(timer);
-  }, [grid, isPlayerTurn, winner, minimax, t]);
+  }, [grid, thinking]);
 
-  const onClick = (i: number) => {
-    if (winner) return;
-    if (!isPlayerTurn) return;
-    if (grid[i] !== "") return;
+  // Only restore keyboard focus if the visitor stayed on the board during the reply.
+  useEffect(() => {
+    if (thinking || document.activeElement !== board.current) return;
+    const target = finished
+      ? reset.current
+      : board.current?.querySelector<HTMLButtonElement>("button:enabled");
+    target?.focus({ preventScroll: true });
+  }, [grid, thinking, finished]);
 
-    const g = [...grid];
-    g[i] = "X";
-    setGrid(g);
-
-    const w = checkWinner(g);
-    if (w === "X") setWinner(t("win"));
-    else if (w === "Draw") setWinner(t("draw"));
-    setIsPlayerTurn(false);
-  };
-
-  const reset = () => {
-    setGrid(Array(9).fill(""));
-    setWinner(null);
-    setIsPlayerTurn(true);
-  };
-
-  const cells = useMemo(() => grid, [grid]);
+  function play(i: number, keyboard: boolean) {
+    if (finished || thinking || grid[i]) return;
+    if (keyboard) board.current?.focus({ preventScroll: true });
+    const next = [...grid];
+    next[i] = "X";
+    setGrid(next);
+  }
 
   return (
-    <section id="game" className="pt-24">
-      <SectionTitle id="game" tone="pink">
-        {t("title")}
-      </SectionTitle>
-
-      <p className="mt-6 text-center text-xl opacity-80">{t("message")}</p>
-
-      <div className="mt-8 flex flex-col items-center gap-6">
-        {/* état */}
-        {!winner ? (
-          <StatusPill tone="pink">
-            {isPlayerTurn ? "À toi (X)" : "Je joue… (O)"}
-          </StatusPill>
-        ) : (
-          <StatusPill tone="neutral">{winner}</StatusPill>
-        )}
-
-        {/* plateau : plus grand / plus d'espace / SANS bg derrière */}
-        <div className="grid grid-cols-3 gap-4 sm:gap-5">
-          {cells.map((value, i) => (
-            <Square
-              key={i}
-              value={value}
-              onClick={() => onClick(i)}
-              disabled={!!winner || value !== "" || !isPlayerTurn}
-            />
-          ))}
+    <section id="game" className={styles.game}>
+      <div className={styles.film}>
+        <div className={styles.intro}>
+          <div className={styles.label}>{t("intermission")}</div>
+          <h2>{t("title")}</h2>
+          <p>{t("message")}</p>
         </div>
 
-        {/* winner + reset */}
-        {winner && (
-          <div className="text-center">
+        <div
+          ref={board}
+          className={styles.board}
+          tabIndex={-1}
+          role="group"
+          aria-label={t("board")}
+        >
+          {grid.map((value, i) => (
             <button
+              className={styles.cell}
               type="button"
-              onClick={reset}
-              className={[
-                "mt-2 rounded-xl px-6 py-3",
-                "bg-pink text-ink font-extrabold tracking-wide",
-                "hover:bg-[#ed809a] transition-colors",
-                "shadow-[0_12px_35px_rgba(247,59,104,0.28)]",
-              ].join(" ")}
+              key={i}
+              aria-label={t("cell", {
+                index: i + 1,
+                value: value || t("empty"),
+              })}
+              disabled={finished || !!value || thinking}
+              onClick={(event) => play(i, event.detail === 0)}
             >
-              {t("reset")}
+              {value ? <Mark value={value} /> : null}
             </button>
-          </div>
-        )}
+          ))}
+          {line && (
+            <svg
+              className={styles.strike}
+              viewBox="0 0 300 300"
+              aria-hidden="true"
+            >
+              <line
+                x1={(line[0] % 3) * 100 + 50}
+                y1={Math.floor(line[0] / 3) * 100 + 50}
+                x2={(line[2] % 3) * 100 + 50}
+                y2={Math.floor(line[2] / 3) * 100 + 50}
+                pathLength="1"
+              />
+            </svg>
+          )}
+        </div>
+
+        <div className={styles.controls}>
+          <p role="status">{status}</p>
+          <button
+            type="button"
+            ref={reset}
+            className={styles.reset}
+            onClick={(event) => {
+              if (event.detail === 0)
+                board.current?.focus({ preventScroll: true });
+              setGrid(Array(9).fill(""));
+            }}
+            disabled={moves === 0}
+          >
+            <LuRotateCcw aria-hidden />
+            {t(finished ? "reset" : "restart")}
+          </button>
+        </div>
       </div>
     </section>
   );

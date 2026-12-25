@@ -1,0 +1,125 @@
+.form {
+  display: grid;
+  gap: 1.25rem;
+  --warning: #9c1933;
+}
+:global(.dark) .form {
+  --warning: #ff90a8;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+.form label {
+  font-weight: 520;
+}
+.form input:not([type="checkbox"]),
+.form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.45rem;
+  background: color-mix(in srgb, var(--page-fg) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--page-fg) 48%, transparent);
+  border-radius: 0.35rem;
+  padding: 0.78rem 1rem;
+  font-size: 1.05rem;
+  transition: border-color 180ms;
+  scroll-margin-top: calc(var(--masthead) + 3rem);
+}
+.form textarea {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+.form :is(input, textarea):focus-visible {
+  outline: 2px solid var(--orange-ink);
+  outline-offset: 2px;
+}
+.form :is(input, textarea)[aria-invalid="true"] {
+  outline: 2px solid var(--warning);
+  outline-offset: 1px;
+}
+.form .consent {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  font-weight: 380;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.consent input {
+  flex: none;
+  margin-top: 0.16rem;
+  width: 1.18rem;
+  height: 1.18rem;
+  accent-color: var(--action);
+}
+.error {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  color: var(--warning);
+}
+.feedback p {
+  display: flex;
+  gap: 0.7rem;
+  font-weight: 520;
+  margin: 0;
+}
+.feedback p:not(.error) {
+  color: #076036;
+}
+:global(.dark) .feedback p:not(.error) {
+  color: #5be59f;
+}
+.feedback a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+.form svg {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.form button {
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  justify-self: start;
+  border-radius: 0.35rem;
+  background-color: var(--action);
+  color: var(--color-ink);
+  cursor: pointer;
+  padding: 0.85rem 1.4rem;
+  font-size: 1.06rem;
+  font-weight: 600;
+  transition:
+    background-color 180ms,
+    color 180ms;
+}
+.form button:disabled {
+  cursor: not-allowed;
+  border-color: var(--orange-ink);
+  background-color: transparent;
+  color: var(--orange-ink);
+}
+.form button:enabled:hover {
+  color: var(--page-bg);
+  background-color: var(--page-fg);
+}
+.form button svg {
+  transition: transform 180ms;
+}
+.form button:enabled:hover svg {
+  transform: translate(2px, -2px);
+}
+@media (width < 36rem) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  .form button {
+    justify-self: stretch;
+  }
+}
