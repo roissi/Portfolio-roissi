@@ -19,16 +19,16 @@
     "second": "business",
     "last": "to the web.",
     "portrait": "Black-and-white portrait of Cyril De Graeve. A man walks along a beach across both lenses of his sunglasses and onto a strip of film. Above, the pages of a book turn into a digital wave.",
-    "intro": "I’m <name>Cyril De Graeve</name>, a freelance web developer based in Paris. I build bespoke websites and apps for independent professionals and companies, with a focus on the arts and tech.",
+    "intro": "I’m <name>Cyril De Graeve</name>, a freelance web developer based in Paris. I build bespoke websites and apps for freelancers and businesses. I ask a lot of questions before I write any code. That’s the journalist in me.",
     "cta": "Let’s talk about your project",
     "explore": "See my work"
   },
   "HardSkills": {
     "title": "WHAT I DO",
-    "hook1": "What brings people to your site?",
-    "body1": "They might want to see your work, ask for a quote or track down a particular edition of a book. That’s where we start when deciding what to show and how to help them find it.",
-    "hook2": "And once your site is live?",
-    "body2": "You can make everyday changes yourself, from adding a new arrival or updating a price to putting together a newsletter.",
+    "hook1": "What do people come to your site to do?",
+    "body1": "Book a table, make an appointment with a therapist, check a festival line-up, request a demo… We build your site around those needs.",
+    "hook2": "What would make your day easier?",
+    "body2": "Following up on a quote, sharing a private photo gallery, publishing a catalogue of rare and antiquarian books, writing a newsletter… I build tools that fit the way you work.",
     "services": {
       "showcase": "Business websites",
       "shop": "Online shops",
@@ -38,12 +38,12 @@
       "search": "Search visibility"
     },
     "examples": {
-      "showcase": "Visitors can see what you do, browse examples of your work and ask for a quote without having to hunt for your contact details.",
-      "shop": "You put a one-of-a-kind piece up for sale. As soon as a customer pays, your catalogue marks it as sold.",
-      "redesign": "Customers love your shop window but struggle to find a book on their phones? I rethink the search and navigation while keeping the look they know.",
-      "tools": "When it’s time to post your printed catalogues, you can select recipients, print address labels and check past mailings in one place.",
-      "writing": "I turn our conversations into a page that explains what you offer in your own voice and answers the questions people ask you most often.",
-      "search": "I start with the words your customers use to find you, then work on headings, content and links between pages so search engines can make sense of your site."
+      "showcase": "Make bespoke furniture? We show your finished pieces, the materials you use and how you work. Customers can attach a sketch and their room measurements when they ask for a quote.",
+      "shop": "Selling in store and online? Customers can see what’s in stock, choose delivery or collection and pay on your website.",
+      "redesign": "Is it hard to see what’s on at your venue on a phone? I keep your visual identity and rethink how people browse upcoming shows and book tickets.",
+      "tools": "When someone requests a quote on your site, it appears on a shared board. Your team can see who’s dealing with it and when to follow up.",
+      "writing": "Your software does twenty things. Which one do you lead with? I start with a problem your customers recognise and explain how your product solves it, in your own voice.",
+      "search": "Someone nearby needs a bike repair. I help you describe what you fix, how much it costs and where to find your workshop, using the words people actually search for."
     }
   },
   "Projects": {
@@ -70,9 +70,9 @@
     "items": {
       "lamort": {
         "title": "Librairie Anne Lamort",
-        "service": "Antiquarian books · Online shop and catalogue management",
-        "desc": "The booksellers wanted to sell online and keep posting printed catalogues to their customers. I built the shop and brought their book descriptions, photographs and 5,779 customer records together in a new management tool.",
-        "result": "For each print catalogue, the team can choose recipients, print address labels and see which catalogues each customer has already received.",
+        "service": "Antiquarian books · Online shop and customer records",
+        "desc": "How do you start selling online without losing years of customer history? I built the bookshop’s website and brought 5,779 customer records, book descriptions and photographs into one new system.",
+        "result": "The team can choose who gets each printed catalogue, prepare address labels and check past mailings on each customer’s record.",
         "screens": [
           "Antiquarian book catalogue",
           "Listing for Tolstoy’s L’Argent et le Travail",
@@ -82,7 +82,7 @@
       "bourbon": {
         "title": "Hugues de Bourbon",
         "service": "Rare books and art · Online sales and valuations",
-        "desc": "Collectors can browse the catalogue, examine a binding in detail and buy a one-of-a-kind piece. They can also send photographs of an item to request a valuation.",
+        "desc": "Hugues sells one-of-a-kind pieces and offers valuations. I brought both services together on one website where visitors can buy a work of art or send him photos of an item for a valuation.",
         "result": "The site marks each piece as sold as soon as payment is confirmed. Hugues can also hand-pick new arrivals for the home page and his newsletter.",
         "screens": [
           "Latest acquisitions",
@@ -93,7 +93,7 @@
       "kefir": {
         "title": "Numéro K",
         "service": "Artisan kefir · Online auctions",
-        "desc": "A new batch of kefir goes up for auction each week. I built the site where members follow the price and place bids, as well as the tools the team uses to set up each sale.",
+        "desc": "At Numéro K, the price of a bottle of kefir is decided at auction. I built the site where members follow the sale and place bids. The team uses it to set up the next auction too.",
         "result": "The site handles simultaneous bids in order and closes each auction at the scheduled time.",
         "screens": [
           "Home page and weekly auction",
@@ -115,7 +115,7 @@
       "clairios": {
         "title": "Clairios",
         "service": "IT services · Company website",
-        "desc": "How do I protect my data? Who do I call when something breaks? I organised the site around the questions small business owners ask.",
+        "desc": "‘Who do I call if my email stops working?’ To explain what Clairios offers, I organised the site around the questions business owners ask about IT support.",
         "result": "Visitors can find the services they need and contact the team from their phone or their desk.",
         "screens": [
           "Home page and IT support services",
@@ -156,6 +156,17 @@
           "Choosing a writing format"
         ]
       },
+      "homeMovies": {
+        "title": "Home Movies",
+        "service": "Cinema · Interactive catalogue and search engine",
+        "desc": "How do you find a film when you’ve forgotten the title? I built Home Movies to explore my personal collection of over 6,000 films.",
+        "result": "Remember it was a Hitchcock film starring James Stewart? Combine those two names and you’ll find all four films they made together. You can also explore the collection by country using an interactive chart.",
+        "screens": [
+          "Home Movies home page and collection overview",
+          "Search results for Alfred Hitchcock and James Stewart showing their four films together",
+          "Breakdown of the film collection by country"
+        ]
+      },
       "lps": {
         "title": "Librairie Pierre Saunier",
         "service": "Antiquarian and modern books · Online shop redesign",
@@ -187,17 +198,6 @@
           "Adding a label to a task",
           "Matching label in Jira",
           "Workspace navigation"
-        ]
-      },
-      "hyperfree": {
-        "title": "Hyper-Free",
-        "service": "Freelance services · Copywriting and bilingual website",
-        "desc": "I planned the structure and wrote the English and French copy for a site offering web development and writing services.",
-        "result": "Visitors can compare packages, see what each includes and choose the right one for their project.",
-        "screens": [
-          "Introducing Cyril",
-          "Redesign and copywriting services",
-          "Comparison of the three plans"
         ]
       }
     },
@@ -261,31 +261,31 @@
       },
       "content": {
         "title": "The words",
-        "desc": "My twenty years in journalism come in handy here.",
-        "example": "I help you choose examples, organise your pages and explain what you do in language your customers use."
+        "desc": "We find the right words to describe what you do.",
+        "example": "Twenty years in journalism taught me the value of one simple question: ‘Can you give me an example?’ The answer often gives us the opening line for your site."
       },
       "preview": {
         "title": "Trying it out",
-        "desc": "You try the pages as I build them.",
-        "example": "We go through a real task on a phone and a computer, such as finding a product, adding it to the basket and placing an order."
+        "desc": "You try out the site as I build it.",
+        "example": "We book an appointment on a phone as if we were a customer. Then we switch to your side and check how the booking appears in your diary."
       },
       "migration": {
         "title": "Your data",
-        "desc": "Already have a website, catalogue or customer list?",
-        "example": "We decide what to bring across and check together that descriptions, images and reference numbers are in the right place."
+        "desc": "Already have a website, photos or a customer list?",
+        "example": "We decide what to keep. I move it across, then we check that each project has the right photos and your customers’ contact details are complete."
       },
       "handover": {
         "title": "Over to you",
         "desc": "We practise the tasks you’ll do most often.",
-        "example": "For example, we publish your first product together so you can list the next one without having to call me."
+        "example": "We publish your first tour date or your new price list together. Next time, you’ll know how to do it yourself."
       }
     },
     "intro": "From our first conversation to running the site yourself, here’s how we’ll work together. Open a step to see an example."
   },
   "Contact": {
     "title": "CONTACT",
-    "question": "Starting from scratch or improving an existing site?",
-    "intro": "Tell me what you’d like to build or change, who it’s for and when you need it. If you have a link to share, include it in your message.",
+    "question": "What do you have in mind?",
+    "intro": "You don’t need a formal brief. Tell me what you do, what you’d like to launch or change and when you need it. If you already have a website, send me the link.",
     "copy": "Copy email address",
     "copied": "Email address copied",
     "copyError": "Couldn’t copy the address. Select it to copy it manually.",

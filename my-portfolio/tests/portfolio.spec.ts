@@ -241,7 +241,7 @@ for (const [locale, messages] of [
   ["fr", fr],
   ["en", en],
 ] as const) {
-  test(`services and latest projects in ${locale}`, async ({ page }) => {
+  test(`services and featured projects in ${locale}`, async ({ page }) => {
     await page.goto(`/${locale}`);
     const intro = page.locator("#home");
     await expect(
@@ -261,7 +261,9 @@ for (const [locale, messages] of [
     const article = page.locator("#projects article");
     for (const [key, href] of [
       ["lamort", "https://anne-lamort.com/"],
+      ["kefir", "https://numerok-paris.fr/"],
       ["bourbon", "https://huguesdebourbon.com/"],
+      ["clairios", "https://clairios.com/"],
     ] as const) {
       const project = messages.Projects.items[key];
       await expect(article.getByRole("heading")).toHaveText(project.title);
@@ -280,7 +282,7 @@ for (const [locale, messages] of [
       await page.getByRole("button", { name: messages.Projects.next }).click();
     }
     await expect(article.getByRole("heading")).toHaveText(
-      messages.Projects.items.kefir.title,
+      messages.Projects.items.sajinstudio.title,
     );
   });
 
@@ -414,7 +416,7 @@ test("gallery keeps the project selected and restores keyboard focus", async ({
   await page.goto("/fr#projects");
   const { gallery, items } = fr.Projects;
   await page.getByRole("button", { name: fr.Projects.next }).click();
-  const project = items.bourbon;
+  const project = items.kefir;
   const trigger = page.locator("#projects article button").nth(1);
   await trigger.focus();
   await page.keyboard.press("Enter");
@@ -439,7 +441,7 @@ test("gallery keeps the project selected and restores keyboard focus", async ({
   await expect(page.locator("#projects article h3")).toHaveText(project.title);
   await page.getByRole("button", { name: fr.Projects.next }).click();
   await expect(page.locator("#projects article h3")).toHaveText(
-    items.kefir.title,
+    items.bourbon.title,
   );
 });
 
@@ -454,8 +456,9 @@ test("mobile gallery opens each preview, swipes and closes", async ({
   try {
     await page.goto("/en#projects");
     const { gallery, items } = en.Projects;
+    const { screens } = items.lamort;
     const viewer = page.getByRole("dialog");
-    for (const [i, caption] of items.lamort.screens.entries()) {
+    for (const [i, caption] of screens.entries()) {
       await page.locator("#projects article button").nth(i).tap();
       await expect(viewer.getByRole("img")).toHaveAttribute("alt", caption);
       await viewer.getByRole("button", { name: gallery.close }).tap();
@@ -483,9 +486,7 @@ test("mobile gallery opens each preview, swipes and closes", async ({
         new TouchEvent("touchend", { bubbles: true, changedTouches: [end] }),
       );
     });
-    await expect(viewer.getByRole("status")).toContainText(
-      items.lamort.screens[1],
-    );
+    await expect(viewer.getByRole("status")).toContainText(screens[1]);
     await viewer.getByRole("button", { name: gallery.zoom }).tap();
     const screen = viewer.locator("#project-screen");
     await expect
@@ -496,9 +497,7 @@ test("mobile gallery opens each preview, swipes and closes", async ({
     await expect
       .poll(() => screen.evaluate((el) => el.scrollLeft))
       .toBeGreaterThan(0);
-    await expect(viewer.getByRole("status")).toContainText(
-      items.lamort.screens[1],
-    );
+    await expect(viewer.getByRole("status")).toContainText(screens[1]);
     await viewer.getByRole("button", { name: gallery.previous }).tap();
     await expect(screen).toHaveAttribute("data-zoomed", "false");
     await page.touchscreen.tap(3, 10);

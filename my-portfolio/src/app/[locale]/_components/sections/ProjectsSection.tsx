@@ -25,6 +25,11 @@ const projects: Project[] = [
     ],
   },
   {
+    id: "kefir",
+    live: "https://numerok-paris.fr/",
+    images: ["kefir1.jpg", "kefir2.png", "kefir3.png"],
+  },
+  {
     id: "bourbon",
     live: "https://huguesdebourbon.com/",
     images: [
@@ -34,9 +39,9 @@ const projects: Project[] = [
     ],
   },
   {
-    id: "kefir",
-    live: "https://numerok-paris.fr/",
-    images: ["kefir1.jpg", "kefir2.png", "kefir3.png"],
+    id: "clairios",
+    live: "https://clairios.com/",
+    images: ["clairios1.png", "clairios3.png", "clairios2.png"],
   },
   {
     id: "sajinstudio",
@@ -44,14 +49,13 @@ const projects: Project[] = [
     images: ["sajin1.png", "sajin2.png", "sajin3.png"],
   },
   {
-    id: "clairios",
-    live: "https://clairios.com/",
-    images: ["clairios1.png", "clairios3.png", "clairios2.png"],
-  },
-  {
     id: "jffourcade",
     live: "https://www.librairie-fourcade.com/",
     images: ["jffourcade1.png", "jffourcade2.jpg", "jffourcade3.jpg"],
+  },
+  {
+    id: "donefficace",
+    images: ["DE_1.png", "DE_2.png", "DE_3.png"],
   },
   {
     id: "serious",
@@ -59,27 +63,27 @@ const projects: Project[] = [
     images: ["serious1.png", "serious2.png", "serious4.png"],
   },
   {
+    id: "codeberry",
+    images: ["codeberry2.png", "codeberry3.png", "codeberry1.png"],
+  },
+  {
     id: "genAIbooks",
     live: "https://assist.cyrildegraeve.dev/",
     images: ["genAI1.png", "genAI2.png", "genAI3.png"],
   },
   {
+    id: "homeMovies",
+    live: "https://hm.cyrildegraeve.dev/",
+    images: [
+      "home-movies.png",
+      "home-movies-search.png",
+      "home-movies-countries.png",
+    ],
+  },
+  {
     id: "lps",
     live: "https://pierre-saunier.fr/",
     images: ["PLS1.png", "PLS2.png", "PLS3.png"],
-  },
-  {
-    id: "donefficace",
-    images: ["DE_1.png", "DE_2.png", "DE_3.png"],
-  },
-  {
-    id: "codeberry",
-    images: ["codeberry2.png", "codeberry3.png", "codeberry1.png"],
-  },
-  {
-    id: "hyperfree",
-    live: "https://hyper-free.cyrildegraeve.dev/",
-    images: ["hyperfree1.png", "hyperfree2.jpg", "hyperfree3.png"],
   },
 ];
 
