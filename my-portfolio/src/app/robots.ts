@@ -1,7 +1,6 @@
 // src/app/robots.ts
 import type { MetadataRoute } from "next";
-
-const SITE_URL = "https://www.cyrildegraeve.dev";
+import { SITE_URL } from "@/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {

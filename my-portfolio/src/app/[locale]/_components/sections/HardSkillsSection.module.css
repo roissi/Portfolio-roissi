@@ -1,0 +1,99 @@
+.services {
+  --chapter-color: var(--color-banana);
+  --gold: #8a5200;
+  width: var(--studio-width);
+  margin-inline: auto;
+  padding-top: calc(var(--masthead) + 2rem);
+}
+:global(.dark) .services {
+  --gold: var(--color-banana);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: min(7vw, 6rem);
+  align-items: start;
+}
+.questions {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.8rem);
+}
+.questions h3 {
+  font-family: var(--font-body);
+  font-size: clamp(1.6rem, 2.65vw, 2.5rem);
+  font-weight: 520;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.layout p {
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  font-weight: 360;
+  color: color-mix(in srgb, currentColor 86%, transparent);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.questions p {
+  margin-top: 0.85rem;
+}
+.index {
+  --inset: clamp(0.8rem, 1.35vw, 1.3rem);
+  --icon: 1.55rem;
+  border-top: 1px solid var(--hairline);
+}
+.index details {
+  border-bottom: 1px solid var(--hairline);
+  transition: background-color 200ms;
+}
+.index summary {
+  display: flex;
+  align-items: center;
+  gap: var(--inset);
+  padding: clamp(0.95rem, 1.35vw, 1.32rem) var(--inset);
+  font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+  font-weight: 500;
+  cursor: pointer;
+  scroll-margin-top: calc(var(--masthead) + 1rem);
+}
+.index summary::-webkit-details-marker {
+  display: none;
+}
+.index summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+.index summary svg {
+  width: var(--icon);
+  height: var(--icon);
+  color: var(--gold);
+  flex: none;
+}
+.index .plus {
+  width: 1.25rem;
+  margin-left: auto;
+  transition: rotate 200ms;
+}
+.index details[open] .plus {
+  rotate: 45deg;
+}
+.index details:is(:hover, [open]) {
+  background-color: color-mix(in srgb, var(--chapter-color) 10%, transparent);
+}
+.index details[open] {
+  box-shadow: inset 3px 0 var(--chapter-color);
+}
+.index p {
+  font-size: 1.05rem;
+  padding: 0 var(--inset) 1.35rem calc(2 * var(--inset) + var(--icon));
+}
+@media (width < 50rem) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .index p {
+    padding-left: var(--inset);
+    font-size: 1rem;
+  }
+}

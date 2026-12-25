@@ -1,0 +1,119 @@
+.section {
+  --chapter-color: var(--color-violet);
+  --signature: #6634c3;
+  width: var(--studio-width);
+  margin-inline: auto;
+  padding-top: calc(var(--masthead) + 2.5rem);
+}
+:global(.dark) .section {
+  --signature: #bc9aff;
+  --chapter-color: #ab83ff;
+}
+
+.reviews {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: clamp(1.75rem, 3vw, 3.25rem);
+}
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--hairline);
+  font-size: clamp(1.04rem, 1.3vw, 1.17rem);
+  font-weight: 380;
+  line-height: 1.5;
+}
+.review blockquote {
+  text-wrap: pretty;
+}
+.review figcaption {
+  margin-top: auto;
+  font-size: 0.94rem;
+  line-height: 1.35;
+}
+.review strong {
+  display: block;
+  font-weight: 650;
+  color: var(--signature);
+  margin-bottom: 0.2rem;
+  font-size: 1.12rem;
+}
+.review strong::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.4em;
+  height: 2px;
+  margin-right: 0.55em;
+  background: currentColor;
+}
+
+.review:first-child {
+  grid-row: span 2;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: none;
+  padding: clamp(1.5rem, 2.6vw, 2.5rem);
+  background-color: #b697ff;
+  color: var(--color-ink);
+  --signature: var(--color-ink);
+  font-size: clamp(1.45rem, 2.1vw, 2rem);
+  font-weight: 520;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.review:first-child::before {
+  content: "“";
+  height: 0.44em;
+  font: 400 7.5rem / 0.9 var(--font-heading);
+}
+.review:first-child::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -10rem;
+  bottom: -10rem;
+  width: 21rem;
+  opacity: 0.64;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #271061 1.8px, transparent 2px) 0 0 / 7px
+    7px;
+  mask-image: radial-gradient(black, transparent 68%);
+  transform: rotate(20deg);
+}
+.review:first-child figcaption {
+  letter-spacing: normal;
+  font-weight: 440;
+}
+@media (width < 64rem) {
+  .reviews {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .review:first-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+@media (width < 40rem) {
+  .reviews {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .review {
+    gap: 1rem;
+  }
+  .review:first-child::before {
+    font-size: 5rem;
+  }
+  .review:first-child {
+    font-size: clamp(1.3rem, 5.6vw, 1.6rem);
+  }
+  .review:first-child::after {
+    right: -12rem;
+    bottom: -12rem;
+    opacity: 0.36;
+  }
+}

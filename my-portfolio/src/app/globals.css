@@ -37,82 +37,85 @@ body {
 
 html {
   scroll-behavior: smooth;
+  --page-bg: var(--color-paper);
+  --page-fg: var(--color-ink);
+  --hairline: color-mix(in srgb, var(--page-fg) 18%, transparent);
+  --accent-ink: #006d88;
+  --studio-width: min(1240px, 89%);
+  --masthead: 5.25rem;
+}
+
+html.dark {
+  --page-bg: var(--color-ink);
+  --page-fg: var(--color-paper);
+  --accent-ink: #43d5ef;
+}
+
+@media (width < 75rem) {
+  html {
+    --studio-width: 93%;
+  }
+}
+
+@media (width < 64rem) {
+  html {
+    --studio-width: min(91%, 52rem);
+    --masthead: 4.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    scale: none !important;
+  }
+}
+
+:is(a, button, input, textarea):focus-visible {
+  outline: 3px solid var(--page-fg);
+  outline-offset: 3px;
+  scroll-margin-block: 6rem 1rem;
 }
 
 body {
   font-family: var(--font-body-family);
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background-color: var(--page-bg);
+  color: var(--page-fg);
   min-height: 100dvh;
+  isolation: isolate;
 }
 
-.dark body {
-  background: var(--color-ink);
-  color: var(--color-paper);
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 165 165' width='165' height='165' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23grain)' opacity='.85' d='M0 0h165v165H0z'/%3E%3C/svg%3E");
+  opacity: 0.065;
+  pointer-events: none;
+}
+
+::selection {
+  background-color: var(--color-banana);
+  color: var(--color-ink);
 }
 
 /* ✅ media safe : une image/svg trop large peut créer un overflow */
-img,
-svg,
-video,
-canvas {
-  max-width: 100%;
-  height: auto;
-}
-
-/* Helpers pour garder ton ADN “text-shadow” */
-.title-shadow-yellow {
-  text-shadow:
-    -1px 0 var(--color-banana),
-    0 1px var(--color-banana),
-    5px 0 var(--color-banana),
-    0 -5px var(--color-banana);
-}
-
-.title-shadow-blue {
-  text-shadow:
-    -1px 0 var(--color-sky),
-    0 1px var(--color-sky),
-    5px 0 var(--color-sky),
-    0 -5px var(--color-sky);
-}
-
-.title-shadow-pink {
-  text-shadow:
-    -1px 0 var(--color-pink),
-    0 1px var(--color-pink),
-    5px 0 var(--color-pink),
-    0 -5px var(--color-pink);
-}
-
-.title-shadow-green {
-  text-shadow:
-    -1px 0 var(--color-mint),
-    0 1px var(--color-mint),
-    5px 0 var(--color-mint),
-    0 -5px var(--color-mint);
-}
-
-.title-shadow-orange {
-  text-shadow:
-    -1px 0 var(--color-orange),
-    0 1px var(--color-orange),
-    5px 0 var(--color-orange),
-    0 -5px var(--color-orange);
-}
-
-.title-shadow-violet {
-  text-shadow:
-    -1px 0 var(--color-violet),
-    0 1px var(--color-violet),
-    5px 0 var(--color-violet),
-    0 -5px var(--color-violet);
-}
-
-/* petit confort */
-.container-page {
-  width: min(1100px, calc(100% - 2rem));
-  margin-inline: auto;
+@layer base {
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 h1,

@@ -1,5 +1,7 @@
 {
   "Nav": {
+    "home": "Cyril De Graeve, home",
+    "navigation": "Main navigation",
     "hardSkills": "What I do",
     "projects": "Work",
     "testimonials": "Client reviews",
@@ -11,93 +13,195 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },
+  "Hero": {
+    "available": "Available for freelance work",
+    "first": "I bring your",
+    "second": "business",
+    "last": "to the web.",
+    "portrait": "Black-and-white portrait of Cyril De Graeve. A man walks along a beach across both lenses of his sunglasses and onto a strip of film. Above, the pages of a book turn into a digital wave.",
+    "intro": "I’m <name>Cyril De Graeve</name>, a freelance web developer based in Paris. I build bespoke websites and apps for independent professionals and companies, with a focus on the arts and tech.",
+    "cta": "Let’s talk about your project",
+    "explore": "See my work"
+  },
   "HardSkills": {
     "title": "WHAT I DO",
-    "introTitle": "How can I help, concretely?",
-    "introBody": "I’m <name>Cyril De Graeve</name>, a freelance developer based in Paris. I help companies and independents create, redesign, or improve their online presence with websites that are clear, effective, and reliable.",
-    "hook1": "You want a website that builds trust and drives action?",
-    "body1": "I design clear, fast, result-oriented experiences: more inquiries, more bookings, and smoother online sales.",
-    "hook2": "You want a reliable partner, not just a “nice-looking site”?",
-    "body2": "I frame the needs, propose the right solution, and deliver cleanly through launch."
+    "hook1": "What brings people to your site?",
+    "body1": "They might want to see your work, ask for a quote or track down a particular edition of a book. That’s where we start when deciding what to show and how to help them find it.",
+    "hook2": "And once your site is live?",
+    "body2": "You can make everyday changes yourself, from adding a new arrival or updating a price to putting together a newsletter.",
+    "services": {
+      "showcase": "Business websites",
+      "shop": "Online shops",
+      "redesign": "Website redesigns",
+      "tools": "Business tools",
+      "writing": "Web copywriting",
+      "search": "Search visibility"
+    },
+    "examples": {
+      "showcase": "Visitors can see what you do, browse examples of your work and ask for a quote without having to hunt for your contact details.",
+      "shop": "You put a one-of-a-kind piece up for sale. As soon as a customer pays, your catalogue marks it as sold.",
+      "redesign": "Customers love your shop window but struggle to find a book on their phones? I rethink the search and navigation while keeping the look they know.",
+      "tools": "When it’s time to post your printed catalogues, you can select recipients, print address labels and check past mailings in one place.",
+      "writing": "I turn our conversations into a page that explains what you offer in your own voice and answers the questions people ask you most often.",
+      "search": "I start with the words your customers use to find you, then work on headings, content and links between pages so search engines can make sense of your site."
+    }
   },
   "Projects": {
     "title": "WORK",
+    "outcome": "In practice",
+    "previous": "Previous project",
+    "next": "Next project",
+    "position": "Project {index} of {count}: {title}",
+    "gallery": {
+      "open": "Enlarge: {caption}",
+      "close": "Close gallery",
+      "zoom": "Zoom in",
+      "fit": "Fit image to screen",
+      "previous": "Previous image",
+      "next": "Next image",
+      "position": "Image {index} of {count}"
+    },
     "dossier": {
-      "title": "Project dossier",
-      "body": "Want more detail? This dossier explains context, goals, and solutions delivered across selected projects.",
-      "cta": "View full dossier →",
-      "imageAlt": "Project dossier preview"
+      "title": "Technical portfolio",
+      "body": "For project backgrounds, technical decisions and details of what I delivered, explore my technical portfolio.",
+      "cta": "View technical portfolio →",
+      "imageAlt": "Preview of my technical portfolio"
     },
     "items": {
+      "lamort": {
+        "title": "Librairie Anne Lamort",
+        "service": "Antiquarian books · Online shop and catalogue management",
+        "desc": "The booksellers wanted to sell online and keep posting printed catalogues to their customers. I built the shop and brought their book descriptions, photographs and 5,779 customer records together in a new management tool.",
+        "result": "For each print catalogue, the team can choose recipients, print address labels and see which catalogues each customer has already received.",
+        "screens": [
+          "Antiquarian book catalogue",
+          "Listing for Tolstoy’s L’Argent et le Travail",
+          "Publications and printed catalogues"
+        ]
+      },
+      "bourbon": {
+        "title": "Hugues de Bourbon",
+        "service": "Rare books and art · Online sales and valuations",
+        "desc": "Collectors can browse the catalogue, examine a binding in detail and buy a one-of-a-kind piece. They can also send photographs of an item to request a valuation.",
+        "result": "The site marks each piece as sold as soon as payment is confirmed. Hugues can also hand-pick new arrivals for the home page and his newsletter.",
+        "screens": [
+          "Latest acquisitions",
+          "Listing for Baudelaire’s Les Fleurs du mal",
+          "Online valuation request"
+        ]
+      },
       "kefir": {
-        "title": "Numero K (Kefir)",
-        "role": "Full-stack developer (+ DevOps)",
-        "desc": "Designed a full e-commerce MVP around a weekly auction model, with a member area, admin back office, and transactional email notifications.",
-        "result": "Outcome: launched with complete public/member/admin journeys, ready for fast product iteration."
-      },
-      "jffourcade": {
-        "title": "Librairie J.-F. Fourcade",
-        "role": "Full-stack developer (+ DevOps)",
-        "desc": "Complete redesign with rare-book e-commerce and a bespoke admin area to manage catalog and sales independently.",
-        "result": "Outcome: autonomous catalog and sales management, with a solid base for future growth."
-      },
-      "genAIbooks": {
-        "title": "Book Sheet Assistant (GenAI)",
-        "role": "Full-stack developer (+ DevOps)",
-        "desc": "Full-stack Next.js app that automatically generates product copy, SEO, newsletter, review and translation from text or a scanned photo (OCR)."
-      },
-      "lps": {
-        "title": "Librairie Pierre Saunier",
-        "role": "Full-stack developer (+ DevOps)",
-        "desc": "Full rebuild with online store, checkout, Stripe payments, and an admin workflow designed to simplify daily operations.",
-        "result": "Outcome: smoother day-to-day sales and admin operations, with a simpler customer journey."
-      },
-      "serious": {
-        "title": "Serious Publishing",
-        "role": "Full-stack developer (+ DevOps)",
-        "desc": "Migration from a legacy website to a modern platform: smoother user journey and easier maintenance for the team."
-      },
-      "clairios": {
-        "title": "Clairios",
-        "role": "Freelance front-end developer (+ DevOps)",
-        "desc": "Modern conversion-focused marketing site: clean UI, accessibility, technical SEO and VPS deployment."
+        "title": "Numéro K",
+        "service": "Artisan kefir · Online auctions",
+        "desc": "A new batch of kefir goes up for auction each week. I built the site where members follow the price and place bids, as well as the tools the team uses to set up each sale.",
+        "result": "The site handles simultaneous bids in order and closes each auction at the scheduled time.",
+        "screens": [
+          "Home page and weekly auction",
+          "Live auction for bottle no. 5",
+          "Reviews and questions about kefir"
+        ]
       },
       "sajinstudio": {
         "title": "Sajin Studio",
-        "role": "Freelance full-stack developer (+ DevOps)",
-        "desc": "Web app to manage and share event photos: events, gallery, secure uploads, sharing and admin."
+        "service": "Event photography · Private galleries",
+        "desc": "How do you share photos of a party while it’s still in full swing? I built an app the photographer can use from a phone or a computer.",
+        "result": "The photographer selects the shots, creates a gallery and sends guests a single link, with control over who can see the photos.",
+        "screens": [
+          "Event photo gallery",
+          "Confirmation that the photos were emailed",
+          "Creating a private gallery"
+        ]
+      },
+      "clairios": {
+        "title": "Clairios",
+        "service": "IT services · Company website",
+        "desc": "How do I protect my data? Who do I call when something breaks? I organised the site around the questions small business owners ask.",
+        "result": "Visitors can find the services they need and contact the team from their phone or their desk.",
+        "screens": [
+          "Home page and IT support services",
+          "Founder profile and contact form",
+          "Computer and email management"
+        ]
+      },
+      "jffourcade": {
+        "title": "Librairie J.-F. Fourcade",
+        "service": "Rare books · Online shop redesign",
+        "desc": "I redesigned the online shop and search tools for this bookshop in the Marais. Readers can track down a specific edition by combining the author, illustrator and publication year.",
+        "result": "The bookseller can add titles, arrange photographs and update the window display without calling me.",
+        "screens": [
+          "Bookseller’s selection",
+          "Listing for Cadillac",
+          "Inside the bookshop in the Marais"
+        ]
+      },
+      "serious": {
+        "title": "Serious Publishing",
+        "service": "Independent publishing · Online shop",
+        "desc": "This pop culture publisher asked me to rebuild its website, from individual book pages to the way the team handles orders.",
+        "result": "Readers can explore the list, add books to their basket and see delivery costs before paying.",
+        "screens": [
+          "Introducing the publisher",
+          "Book listing and other titles",
+          "Basket and quantities ordered"
+        ]
+      },
+      "genAIbooks": {
+        "title": "Assistant Fiche Livre",
+        "service": "Bookselling · AI writing assistant",
+        "desc": "I built an assistant that takes a piece of text or a photograph of a book page and produces a first draft of a listing, newsletter or translation.",
+        "result": "Booksellers can draft several pieces from a single source, then review and edit each one before publishing.",
+        "screens": [
+          "Creating a listing from text",
+          "Uploading a photograph of a page",
+          "Choosing a writing format"
+        ]
+      },
+      "lps": {
+        "title": "Librairie Pierre Saunier",
+        "service": "Antiquarian and modern books · Online shop redesign",
+        "desc": "Keeping the bookshop’s distinctive visual identity mattered to the team. I retained that look while adding a basket, online payments and tools to manage the shop.",
+        "result": "The booksellers choose which books to feature. Customers can pay by card, Apple Pay or Google Pay.",
+        "screens": [
+          "Listing for a book by Pierre Mac Orlan",
+          "Basket and checkout",
+          "Managing the bookshop’s catalogue"
+        ]
+      },
+      "donefficace": {
+        "title": "Don Efficace",
+        "service": "Philanthropy · French edition of an international website",
+        "desc": "I worked with the Giving What We Can team to adapt the site’s content and navigation for French-speaking readers.",
+        "result": "I also added automated checks to catch display issues when switching between languages.",
+        "screens": [
+          "Don Efficace home page",
+          "Income-based donation calculator",
+          "Overview of supported programmes"
+        ]
       },
       "codeberry": {
         "title": "Codeberry",
-        "role": "Freelance full-stack developer",
-        "desc": "Contributed to a SaaS MVP focused on speeding up team execution through Jira-based automations."
-      },
-      "artificiallifecoach": {
-        "title": "Artificial Life Coach",
-        "role": "Freelance full-stack developer",
-        "desc": "AI life coach + interactive calendar: recommendations, calendar actions, OpenAI API, Node/Express backend and PostgreSQL."
-      },
-      "telegraphe": {
-        "title": "Télégraphe",
-        "role": "Freelance full-stack developer",
-        "desc": "Local platform: reviews, ratings, auth, interactive map (Google Maps) and community content — responsive."
-      },
-      "jadopte": {
-        "title": "I Adopt a Human",
-        "role": "Product Owner & Back-end developer",
-        "desc": "Final training project: matching, roles/permissions, JWT auth, security (BCrypt) and REST API. Backlog, user stories, Scrum rituals, team coordination (5 devs)."
-      },
-      "donefficace": {
-        "title": "Effective Giving",
-        "role": "Front-end & back-end developer",
-        "desc": "Improved an international website with multilingual content, stronger editorial quality, and distributed-team collaboration."
+        "service": "Teamwork · Task automation",
+        "desc": "I helped build the first version of a tool for software teams. My part was to bring in requests already logged in Jira, their issue tracker.",
+        "result": "Teams can work with those requests and their labels in Codeberry without copying them across by hand.",
+        "screens": [
+          "Adding a label to a task",
+          "Matching label in Jira",
+          "Workspace navigation"
+        ]
       },
       "hyperfree": {
         "title": "Hyper-Free",
-        "role": "Product Owner & Full-stack developer",
-        "desc": "Packaged offer platform (dev + copywriting): content, structure, conversion. FR/EN internationalization + reusable components and responsive design."
+        "service": "Freelance services · Copywriting and bilingual website",
+        "desc": "I planned the structure and wrote the English and French copy for a site offering web development and writing services.",
+        "result": "Visitors can compare packages, see what each includes and choose the right one for their project.",
+        "screens": [
+          "Introducing Cyril",
+          "Redesign and copywriting services",
+          "Comparison of the three plans"
+        ]
       }
-    }
+    },
+    "visit": "Visit website"
   },
   "Testimonials": {
     "title": "CLIENT REVIEWS",
@@ -125,89 +229,92 @@
       "name": "Alejandrina C.",
       "role": "President of the Effective Giving endowment fund",
       "message": "Cyril, who was very open to feedback, well organized and autonomous, is someone it’s a pleasure to work with. We highly recommend him and we’ll work with him again in the future."
-    },
-    "testimonial6": {
-      "name": "The jury",
-      "role": "Professional certification: Web & Mobile Web Developer",
-      "message": "Congratulations Cyril on earning your certification! You showed strong maturity as a developer and you have the soft skills needed to succeed as a freelancer."
     }
   },
   "Game": {
-    "title": "LET’S PLAY  !",
+    "intermission": "Intermission",
+    "board": "Noughts and crosses board",
+    "title": "LET’S PLAY!",
+    "yourTurn": "Your turn (X)",
+    "myTurn": "My turn… (O)",
+    "cell": "Square {index}: {value}",
+    "empty": "empty",
     "message": "Ok, break. Quick game of noughts and crosses. You play X, I play O. And I don’t play nice.",
-    "win": "Wow, well done  !",
-    "fail": "Too bad. Try again  ?",
-    "draw": "Draw. One more  ?",
-    "reset": "Play again"
+    "win": "Wow, well done!",
+    "fail": "Too bad. Try again?",
+    "draw": "Draw. One more?",
+    "reset": "Play again",
+    "restart": "Restart"
   },
   "SoftSkills": {
     "title": "HOW I WORK",
     "items": {
-      "1": {
-        "title": "Writing & editorial",
-        "desc": "Strong editorial background: writing, rewriting, FR/EN.",
-        "example": "20 years in journalism + editor-in-chief for a media outlet (team ~40)."
+      "discovery": {
+        "title": "Your day-to-day",
+        "desc": "Show me how you work today.",
+        "example": "A spreadsheet you keep copying or a question customers ask on every call is often a good place to start."
       },
-      "2": {
-        "title": "Autonomy",
-        "desc": "I make decisions and move fast, without losing the frame.",
-        "example": "I propose clear options, anticipate risks/impact, and deliver."
+      "scope": {
+        "title": "The quote",
+        "desc": "We decide what matters now and what can wait.",
+        "example": "I set out what I’ll build, how much it will cost and what I’ll need from you to keep the project on schedule."
       },
-      "3": {
-        "title": "Curiosity & monitoring",
-        "desc": "I track product, tech and user trends.",
-        "example": "I test, filter, then integrate what brings real value."
+      "content": {
+        "title": "The words",
+        "desc": "My twenty years in journalism come in handy here.",
+        "example": "I help you choose examples, organise your pages and explain what you do in language your customers use."
       },
-      "4": {
-        "title": "Social & web culture",
-        "desc": "Good understanding of distribution and attention dynamics.",
-        "example": "Landing/content optimization: clarity, hierarchy, conversion."
+      "preview": {
+        "title": "Trying it out",
+        "desc": "You try the pages as I build them.",
+        "example": "We go through a real task on a phone and a computer, such as finding a product, adding it to the basket and placing an order."
       },
-      "5": {
-        "title": "Flexibility",
-        "desc": "Comfortable in remote setups, flexible hours if needed.",
-        "example": "Smooth coordination with clients/teams across schedules."
+      "migration": {
+        "title": "Your data",
+        "desc": "Already have a website, catalogue or customer list?",
+        "example": "We decide what to bring across and check together that descriptions, images and reference numbers are in the right place."
       },
-      "6": {
-        "title": "Geek culture",
-        "desc": "Movies, video games, cyberpunk: I speak “product” and “universe”.",
-        "example": "It helps me create fun, readable and consistent interfaces."
-      },
-      "7": {
-        "title": "Human (and animals)",
-        "desc": "Tech + empathy: I like systems… and living beings.",
-        "example": "I listen, reframe, and keep user impact at the center."
-      },
-      "8": {
-        "title": "Strengths & clarity",
-        "desc": "Meticulous, reliable, curious — and comfortable with feedback.",
-        "example": "I fix fast, learn continuously, and document."
+      "handover": {
+        "title": "Over to you",
+        "desc": "We practise the tasks you’ll do most often.",
+        "example": "For example, we publish your first product together so you can list the next one without having to call me."
       }
-    }
+    },
+    "intro": "From our first conversation to running the site yourself, here’s how we’ll work together. Open a step to see an example."
   },
   "Contact": {
     "title": "CONTACT",
-    "intro": "Have a website creation or redesign project? Send me your goals, context, and timeline. I’ll reply quickly with a clear and realistic proposal.",
-    "success": "Message sent ✅",
-    "error": "Oops. Sending failed. Try again or email me.",
+    "question": "Starting from scratch or improving an existing site?",
+    "intro": "Tell me what you’d like to build or change, who it’s for and when you need it. If you have a link to share, include it in your message.",
+    "copy": "Copy email address",
+    "copied": "Email address copied",
+    "copyError": "Couldn’t copy the address. Select it to copy it manually.",
+    "success": "Thanks, your message has been sent.",
+    "error": "Your message couldn’t be sent. Please try again or email me.",
     "form": {
       "name": "Name",
-      "organisation": "Organization",
+      "organisation": "Organisation (optional)",
       "email": "Email",
       "message": "Message",
       "required": "Required field",
-      "submit": "Send",
+      "submit": "Send message",
       "sending": "Sending…",
       "rgpd": "I agree that my data may be used to contact me in response to my request."
     },
     "trust": {
-      "reply": "Reply within 24 business hours",
-      "call": "First call (phone or video) within 48h"
+      "reply": "Reply within <time>24 business hours</time>",
+      "call": "First phone or video call within <time>48 hours</time>"
     }
   },
+  "Footer": {
+    "profiles": "My profiles",
+    "top": "Back to top"
+  },
   "Meta": {
+    "jobTitle": "Freelance web developer",
     "title": "Cyril De Graeve — Website creation & redesign",
-    "description": "Result-oriented portfolio: website creation, redesign and optimization, with clear support from idea to launch.",
-    "keywords": "Cyril De Graeve, portfolio, website creation, website redesign, freelance, UX, SEO"
+    "description": "Freelance web developer based in Paris. I help businesses and independent professionals build, redesign and optimise their websites, from idea to launch.",
+    "keywords": "Cyril De Graeve, portfolio, website creation, website redesign, freelance, UX, SEO",
+    "footer": "Freelance web developer in Paris"
   }
 }

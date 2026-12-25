@@ -1,34 +1,36 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Portfolio de Cyril De Graeve
 
-## Getting Started
+Site bilingue sous Next.js 15 (App Router). Les routes `/fr` et `/en` sont
+générées à la compilation. Le middleware next-intl choisit la langue sur `/`.
 
-First, run the development server:
+## Développement
+
+Depuis `my-portfolio/`, avec Node.js 22.13+ et pnpm 10.26.1 :
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Pages locales : [FR](http://localhost:3000/fr) et [EN](http://localhost:3000/en).
+Les contenus se trouvent dans `messages/fr.json` et `messages/en.json`.
+Les captures sont dans `public/projects/`. Les documents de 2024 sont conservés
+dans `archive/`, hors des fichiers servis par Next.js.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Vérifications avant déploiement
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Arrêter `pnpm dev` avant la compilation : les deux commandes utilisent `.next/`.
+La compilation télécharge les polices Outfit et Paytone One via next/font.
 
-## Learn More
+```bash
+pnpm lint
+pnpm typecheck
+pnpm audit
+pnpm build
+pnpm exec playwright install chromium # une fois par version de Chromium
+pnpm test
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Playwright démarre le dernier build sur le port 3097. Les tests interceptent
+les requêtes Formspree sans envoyer de message réel. Les contrôles axe
+complètent la vérification manuelle de la navigation et des contrastes.
