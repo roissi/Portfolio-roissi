@@ -1,10 +1,14 @@
 // src/app/sitemap.ts
 import type { MetadataRoute } from "next";
-import { languages } from "@/site";
+import { routing } from "@/i18n/routing";
+import { detailPages, languageUrls } from "@/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return Object.values(languages).map((url) => ({
-    url,
-    alternates: { languages },
-  }));
+  return (["home", ...detailPages] as const).flatMap((page) => {
+    const languages = languageUrls(page);
+    return routing.locales.map((locale) => ({
+      url: languages[locale],
+      alternates: { languages },
+    }));
+  });
 }

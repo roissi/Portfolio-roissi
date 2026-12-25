@@ -65,22 +65,22 @@
   font-size: clamp(0.9rem, 1.15vw, 1.03rem);
 }
 
-.navLink[href="#hard-skills"] {
+.navLink[href$="#hard-skills"] {
   --tone: var(--color-banana);
 }
-.navLink[href="#projects"] {
+.navLink[href$="#projects"] {
   --tone: #14b4e1;
 }
-.navLink[href="#testimonials"] {
+.navLink[href$="#testimonials"] {
   --tone: #ab83ff;
 }
-.navLink[href="#game"] {
+.navLink[href$="#game"] {
   --tone: #ff5279;
 }
-.navLink[href="#soft-skills"] {
+.navLink[href$="#soft-skills"] {
   --tone: #21cb78;
 }
-.navLink[href="#contact"] {
+.navLink[href$="#contact"] {
   --tone: var(--color-orange);
 }
 
@@ -107,14 +107,14 @@
   transform: scaleX(1);
 }
 
-.desktop .navLink[href="#contact"] {
+.desktop .navLink[href$="#contact"] {
   display: none;
 }
 .actions {
   gap: 0.4rem;
 }
 
-.actions button {
+.actions :where(button, .language) {
   cursor: pointer;
   width: 2.5rem;
   height: 2.5rem;
@@ -126,7 +126,7 @@
   transition: background 0.2s;
 }
 
-.actions button:hover {
+.actions :where(button, .language):hover {
   background: var(--hairline);
 }
 .mode svg {
@@ -262,7 +262,7 @@
   .actions {
     gap: 0.2rem;
   }
-  .actions button {
+  .actions :where(button, .language) {
     width: 2.2rem;
   }
   .contact {
@@ -295,7 +295,7 @@
   .actions {
     gap: 0;
   }
-  .actions button {
+  .actions :where(button, .language) {
     width: 2rem;
   }
   .language::after {

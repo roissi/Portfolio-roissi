@@ -25,6 +25,8 @@
   },
   "HardSkills": {
     "title": "WHAT I DO",
+    "create": "Build a website",
+    "redesign": "Redesign my website",
     "hook1": "What do people come to your site to do?",
     "body1": "Book a table, make an appointment with a therapist, check a festival line-up, request a demo… We build your site around those needs.",
     "hook2": "What would make your day easier?",
@@ -48,6 +50,7 @@
   },
   "Projects": {
     "title": "WORK",
+    "all": "View all {count} projects",
     "outcome": "In practice",
     "previous": "Previous project",
     "next": "Next project",
@@ -63,7 +66,8 @@
     },
     "dossier": {
       "title": "Technical portfolio",
-      "body": "For project backgrounds, technical decisions and details of what I delivered, explore my technical portfolio.",
+      "applications": "I also design and build complex business applications from the ground up, tailored to the way you work and the specific demands of your industry.",
+      "body": "Explore my technical portfolio for a closer look at the brief, the technologies I chose, why I chose them and what I delivered.",
       "cta": "View technical portfolio →",
       "imageAlt": "Preview of my technical portfolio"
     },
@@ -310,11 +314,77 @@
     "profiles": "My profiles",
     "top": "Back to top"
   },
+  "Pages": {
+    "create": {
+      "title": "Bespoke website design in Paris | Cyril De Graeve",
+      "description": "Looking for someone to build your website? I’m an independent web developer in Paris specialising in bespoke business websites and online shops.",
+      "heading": "Bespoke website design",
+      "intro": "I build websites and online shops for freelancers, small businesses and growing companies. To decide what belongs on your homepage, I start with one question: what do your customers ask you most often?",
+      "cta": "Let’s plan your website",
+      "questions": [
+        {
+          "title": "Do I need an e-commerce website?",
+          "answer": "Do you make bespoke lighting? A portfolio of past commissions and a form to request a quote may be all you need. If you also sell a collection, an online shop lets customers see what’s in stock, check delivery charges and pay by card. You can start with the portfolio and add the shop later."
+        },
+        {
+          "title": "What if I haven’t written the copy yet?",
+          "answer": "Tell me about your last job as you would a friend. What did your client ask for? What did you suggest? There’s your first page. Drawing on twenty years in journalism, I can also write the copy for you, from your company profile to individual product descriptions."
+        },
+        {
+          "title": "How much does a new website cost?",
+          "answer": "The price depends largely on what your website needs to do. For a yoga studio, publishing a timetable with a link to an existing booking system costs less than managing memberships, payments and waiting lists on the site itself. For a quote, tell me what needs to work from day one, which tools you use and when you’d like to launch."
+        },
+        {
+          "title": "Will I be able to update it myself?",
+          "answer": "Yes. We identify what changes regularly, whether that’s a restaurant menu, tour dates, photos or prices. I build the admin area around those tasks, then we make the first update together."
+        }
+      ],
+      "examples": "Two websites, two businesses",
+      "clairios": "A business website built around questions small business owners ask, such as “Who do I call if my email stops working?”",
+      "kefir": "An e-commerce site that sells artisan kefir at auction and handles two bids arriving at the same instant."
+    },
+    "redesign": {
+      "title": "Website redesign in Paris | Cyril De Graeve",
+      "description": "I redesign business websites and online shops, improve mobile navigation, migrate content and plan redirects to protect search visibility.",
+      "heading": "Website redesign",
+      "intro": "Do customers get lost on mobile? Do you have to call someone to change a price? I redesign how people navigate your website and how you update it. Before we rebuild anything, we look at what’s already working.",
+      "cta": "Show me your website",
+      "questions": [
+        {
+          "title": "Do we need to rebuild everything?",
+          "answer": "Send me your web address and tell me about one specific problem. If customers call to ask how to book, I’ll try it on a phone first. Sometimes moving the booking button is enough. If you also have to re-enter every appointment by hand, it’s worth rethinking how the site works."
+        },
+        {
+          "title": "What can I keep from my old site?",
+          "answer": "You can keep your domain name, visual identity and strongest copy. For an e-commerce redesign, I also check which products, images and customer records we can migrate. Before the new shop goes live, we review a few listings together. Does each item have the right photos, price and stock level?"
+        },
+        {
+          "title": "How do you protect SEO during a website redesign?",
+          "answer": "I identify the pages that bring people to your site and the links that matter. I keep existing web addresses where possible. If one changes, I plan a permanent redirect to its replacement. A link to a product should take you to that product, not the homepage. I check those journeys after launch."
+        },
+        {
+          "title": "How do I get a quote for a website redesign?",
+          "answer": "Send me your web address, two examples of things that frustrate you and a list of what you’d like to keep. To estimate the cost, I also look at your existing content. Moving a well-organised catalogue takes less time than removing duplicate entries and matching each product to its photo."
+        }
+      ],
+      "examples": "Two redesigns, two priorities",
+      "jffourcade": "Find a specific edition by combining the author, illustrator and publication year.",
+      "serious": "Rethink how readers buy a book, from browsing the catalogue to checking delivery charges."
+    },
+    "work": {
+      "title": "Web development portfolio | Cyril De Graeve",
+      "description": "Browse my website design and redesign projects, from online shops and business websites to private photo galleries and bespoke web applications.",
+      "heading": "Bespoke websites and business applications",
+      "intro": "From a photographer sharing pictures at an event to a bookseller preparing a mailing, here are the challenges my clients brought me, how I approached them and a few personal projects.",
+      "cta": "Let’s talk about your project",
+      "index": "Jump to any of the {count} projects"
+    }
+  },
   "Meta": {
     "jobTitle": "Freelance web developer",
-    "title": "Cyril De Graeve — Website creation & redesign",
-    "description": "Freelance web developer based in Paris. I help businesses and independent professionals build, redesign and optimise their websites, from idea to launch.",
-    "keywords": "Cyril De Graeve, portfolio, website creation, website redesign, freelance, UX, SEO",
+    "title": "Cyril De Graeve | Freelance web developer in Paris",
+    "description": "Freelance web developer in Paris. I build and redesign websites and online shops, and develop bespoke business applications.",
+    "applications": "Bespoke business application development",
     "footer": "Freelance web developer in Paris"
   }
 }

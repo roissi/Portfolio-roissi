@@ -13,7 +13,7 @@ test("language switch updates the document and sharing metadata", async ({
     ["en", en],
   ] as const) {
     if (locale === "en") {
-      await page.getByRole("button", { name: fr.Nav.switchLocale }).click();
+      await page.getByRole("link", { name: fr.Nav.switchLocale }).click();
     }
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
     await expect(page).toHaveTitle(messages.Meta.title);
@@ -26,7 +26,7 @@ test("language switch updates the document and sharing metadata", async ({
     );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      "https://www.cyrildegraeve.dev/og.png",
+      `https://www.cyrildegraeve.dev/portfolio-${locale}.jpg`,
     );
     await expect(
       page.locator('meta[name="twitter:description"]'),

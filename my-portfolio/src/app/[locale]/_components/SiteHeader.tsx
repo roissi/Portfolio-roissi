@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { pagePath, type SitePage } from "@/site";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { LuArrowUpRight, LuMoon, LuSun } from "react-icons/lu";
@@ -50,14 +50,14 @@ function useCurrentSection() {
   return active;
 }
 
-export function SiteHeader() {
+export function SiteHeader({ page = "home" }: { page?: SitePage }) {
   const t = useTranslations("Nav");
   const locale = useLocale();
   const nextLocale = locale === "fr" ? "en" : "fr";
-  const router = useRouter();
-  const pathname = usePathname();
+  const home = page === "home" ? "" : pagePath("home", locale);
   const { theme, setTheme } = useTheme();
-  const active = useCurrentSection();
+  const section = useCurrentSection();
+  const active = page === "home" || section === "contact" ? section : null;
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -102,7 +102,7 @@ export function SiteHeader() {
   const links = sections.map(({ key, id }) => (
     <a
       key={id}
-      href={`#${id}`}
+      href={id === "contact" ? "#contact" : `${home}#${id}`}
       className={styles.navLink}
       aria-current={active === id ? "location" : undefined}
       onClick={closeMobile}
@@ -115,7 +115,7 @@ export function SiteHeader() {
     <header ref={header} className={styles.header}>
       <div className={styles.bar}>
         <a
-          href="#home"
+          href={home || "#home"}
           aria-label={t("home")}
           onClick={closeMobile}
           className={styles.logo}
@@ -143,17 +143,14 @@ export function SiteHeader() {
           {links}
         </nav>
         <div className={styles.actions}>
-          <button
-            type="button"
+          <a
             className={styles.language}
-            onClick={() => {
-              closeMobile();
-              router.replace(pathname, { locale: nextLocale });
-            }}
+            href={pagePath(page, nextLocale)}
+            hrefLang={nextLocale}
             aria-label={`${nextLocale.toUpperCase()} · ${t("switchLocale")}`}
           >
             {nextLocale.toUpperCase()}
-          </button>
+          </a>
           <button
             type="button"
             className={styles.mode}
