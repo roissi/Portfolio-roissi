@@ -1,5 +1,7 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { pagePath } from "@/site";
 import {
+  LuArrowRight,
   LuPanelsTopLeft,
   LuShoppingBag,
   LuRefreshCw,
@@ -12,16 +14,17 @@ import { ChapterHeading } from "./ChapterHeading";
 import styles from "./HardSkillsSection.module.css";
 
 const services = [
-  { id: "showcase", Icon: LuPanelsTopLeft },
+  { id: "showcase", Icon: LuPanelsTopLeft, page: "create" as const },
   { id: "shop", Icon: LuShoppingBag },
-  { id: "redesign", Icon: LuRefreshCw },
+  { id: "redesign", Icon: LuRefreshCw, page: "redesign" as const },
   { id: "tools", Icon: LuLayoutDashboard },
   { id: "writing", Icon: LuPencilLine },
   { id: "search", Icon: LuSearch },
-] as const;
+];
 
 export function HardSkillsSection() {
   const t = useTranslations("HardSkills");
+  const locale = useLocale();
 
   return (
     <section className={styles.services} id="hard-skills">
@@ -37,7 +40,7 @@ export function HardSkillsSection() {
         </div>
 
         <ul className={styles.index}>
-          {services.map(({ id, Icon }) => (
+          {services.map(({ id, Icon, page }) => (
             <li key={id}>
               <details name="services">
                 <summary>
@@ -45,7 +48,14 @@ export function HardSkillsSection() {
                   {t(`services.${id}`)}
                   <LuPlus aria-hidden className={styles.plus} />
                 </summary>
-                <p>{t(`examples.${id}`)}</p>
+                <div className={styles.answer}>
+                  <p>{t(`examples.${id}`)}</p>
+                  {page && (
+                    <a href={pagePath(page, locale)}>
+                      {t(page)} <LuArrowRight aria-hidden />
+                    </a>
+                  )}
+                </div>
               </details>
             </li>
           ))}

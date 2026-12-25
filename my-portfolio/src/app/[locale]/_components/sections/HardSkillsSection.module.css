@@ -83,17 +83,35 @@
 .index details[open] {
   box-shadow: inset 3px 0 var(--chapter-color);
 }
-.index p {
-  font-size: 1.05rem;
+.answer {
   padding: 0 var(--inset) 1.35rem calc(2 * var(--inset) + var(--icon));
+}
+.answer p {
+  font-size: 1.05rem;
+}
+.answer a {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline var(--color-banana) 0.15em;
+  text-underline-offset: 0.35em;
+}
+.answer a:hover {
+  color: var(--gold);
 }
 @media (width < 50rem) {
   .layout {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  .index p {
+  .answer {
     padding-left: var(--inset);
+  }
+  .answer p {
     font-size: 1rem;
   }
 }

@@ -25,6 +25,8 @@
   },
   "HardSkills": {
     "title": "CE QUE JE FAIS",
+    "create": "Créer mon site",
+    "redesign": "Refaire mon site",
     "hook1": "Que viennent faire les gens sur ton site ?",
     "body1": "Réserver une table, prendre rendez-vous avec un thérapeute, consulter le programme d’un festival, demander une démo… On construit ton site autour de ces besoins.",
     "hook2": "Et toi, qu’aimerais-tu faire plus simplement ?",
@@ -48,6 +50,7 @@
   },
   "Projects": {
     "title": "RÉALISATIONS",
+    "all": "Voir les {count} réalisations",
     "outcome": "En pratique",
     "previous": "Réalisation précédente",
     "next": "Réalisation suivante",
@@ -63,7 +66,8 @@
     },
     "dossier": {
       "title": "Dossier technique",
-      "body": "Pour découvrir plus de détails sur mes projets (contexte, stack, choix techniques, livrables), tu peux consulter mon Dossier Technique.",
+      "applications": "Je conçois et développe aussi de A à Z des applications métier complexes, entièrement sur mesure, adaptées aux pratiques et aux contraintes propres à chaque secteur d’activité.",
+      "body": "Pour découvrir les coulisses de mes projets (contexte, technologies, choix techniques, livrables), tu peux consulter mon dossier technique.",
       "cta": "Voir le dossier complet →",
       "imageAlt": "Aperçu de mon dossier technique"
     },
@@ -310,11 +314,77 @@
     "profiles": "Mes profils",
     "top": "Haut de page"
   },
+  "Pages": {
+    "create": {
+      "title": "Création de site internet sur mesure à Paris | Cyril De Graeve",
+      "description": "Tu veux faire créer ton site internet ? Développeur web indépendant à Paris, je conçois des sites vitrines et des boutiques en ligne sur mesure.",
+      "heading": "Création de site internet sur mesure",
+      "intro": "Je crée des sites vitrines et des boutiques en ligne pour les indépendants, les TPE et les PME. Pour savoir quoi mettre en avant dès l’accueil, je te pose une question : qu’est-ce que tes clients te demandent le plus souvent ?",
+      "cta": "Discutons de ton futur site",
+      "questions": [
+        {
+          "title": "Site vitrine ou site e-commerce ?",
+          "answer": "Tu fabriques des luminaires sur mesure ? Un site vitrine avec des photos de tes créations et un formulaire de demande de devis peut suffire. Tu vends aussi une collection ? Dans ta boutique en ligne, tes clients peuvent choisir un modèle en stock, vérifier les frais de livraison et payer par carte. On peut commencer par la vitrine et ajouter la boutique plus tard."
+        },
+        {
+          "title": "Et si je n’ai pas encore les textes ?",
+          "answer": "Raconte-moi ta dernière mission comme tu le ferais à un ami. Qu’est-ce qu’on t’a demandé ? Qu’as-tu proposé ? C’est la matière d’une première page. Après vingt ans de journalisme, je peux aussi prendre en charge la rédaction des textes, de la présentation de ton activité aux fiches produits."
+        },
+        {
+          "title": "Combien coûte la création d’un site internet ?",
+          "answer": "Le prix dépend surtout de ce que ton site doit permettre de faire. Pour un studio de yoga, afficher les horaires avec un lien vers un agenda existant coûte moins cher que gérer les abonnements, les paiements et les listes d’attente. Pour obtenir un devis, dis-moi ce qui doit fonctionner dès le premier jour, quels outils tu utilises et quand tu aimerais lancer le site."
+        },
+        {
+          "title": "Pourrai-je le mettre à jour moi-même ?",
+          "answer": "Oui. On repère ensemble ce que tu modifies régulièrement : une carte de restaurant, des dates de concert, des photos ou des prix. Je prépare l’espace de gestion en fonction de ces besoins, puis on fait la première mise à jour ensemble."
+        }
+      ],
+      "examples": "Deux sites, deux métiers",
+      "clairios": "Un site vitrine qui part des questions des dirigeants de PME : « Qui appeler si ma messagerie tombe en panne ? »",
+      "kefir": "Une boutique en ligne où le kéfir se vend aux enchères. Le site départage même deux offres reçues au même instant."
+    },
+    "redesign": {
+      "title": "Refonte de site internet à Paris | Cyril De Graeve",
+      "description": "Je modernise ton site vitrine ou ta boutique en ligne : navigation mobile, reprise des contenus et redirections pour préserver ton référencement.",
+      "heading": "Refonte de site internet",
+      "intro": "Tes clients se perdent sur mobile ou tu dois appeler quelqu’un pour changer un prix ? Je repense la navigation de ton site et les outils qui te servent à le mettre à jour. Avant de tout refaire, on regarde ce qui fonctionne déjà.",
+      "cta": "Montre-moi ton site",
+      "questions": [
+        {
+          "title": "Faut-il vraiment tout refaire ?",
+          "answer": "Envoie-moi l’adresse de ton site et décris-moi une difficulté précise. Si tes clients appellent pour savoir comment prendre rendez-vous, je teste d’abord le trajet depuis leur téléphone. Parfois, déplacer le bouton de réservation suffit. Si les créneaux sont aussi à ressaisir à la main, c’est le fonctionnement du site qu’il faut revoir."
+        },
+        {
+          "title": "Que peut-on garder de l’ancien site ?",
+          "answer": "Ton nom de domaine, ton identité visuelle et tes meilleurs textes peuvent rester. Pour la refonte d’un site e-commerce, je vérifie aussi comment récupérer ton catalogue, tes photos et ton fichier clients. Avant la mise en ligne, on contrôle ensemble quelques fiches : les photos, le prix et la quantité en stock correspondent-ils au bon article ?"
+        },
+        {
+          "title": "Comment préserver le référencement pendant la refonte ?",
+          "answer": "Je recense les pages qui attirent des visiteurs et les liens importants. Je conserve leurs adresses quand c’est possible. Si une adresse change, je prévois une redirection permanente vers la nouvelle page correspondante. Un lien vers un produit doit mener à ce produit, pas à l’accueil. Après la mise en ligne, je vérifie ces parcours."
+        },
+        {
+          "title": "Comment obtenir un devis pour la refonte de mon site ?",
+          "answer": "Envoie-moi l’adresse de ton site, deux exemples de ce qui te gêne et la liste de ce que tu tiens à garder. Pour estimer le coût de la refonte, je regarde aussi l’état des contenus. Transférer un catalogue bien organisé prend moins de temps que supprimer les doublons et retrouver la photo de chaque produit."
+        }
+      ],
+      "examples": "Deux refontes, deux priorités",
+      "jffourcade": "Retrouver une édition précise en croisant auteur, illustrateur et année de publication.",
+      "serious": "Repenser le parcours d’achat d’un livre, du catalogue au calcul des frais de port."
+    },
+    "work": {
+      "title": "Réalisations web : sites et applications | Cyril De Graeve",
+      "description": "Découvre mes réalisations en création et refonte de sites : boutiques en ligne, site vitrine, galeries photo privées et applications de gestion sur mesure.",
+      "heading": "Sites et applications métier sur mesure",
+      "intro": "Du photographe qui partage les images d’une soirée au libraire qui prépare ses envois, voici les questions qui m’ont été posées, mes réponses et quelques projets personnels.",
+      "cta": "Parlons de ton projet",
+      "index": "Accès direct aux {count} réalisations"
+    }
+  },
   "Meta": {
     "jobTitle": "Développeur web freelance",
-    "title": "Cyril De Graeve — Création & refonte de sites web",
-    "description": "Développeur web freelance à Paris, j’accompagne les entreprises et les indépendants dans la création, la refonte et l’optimisation de leur site internet.",
-    "keywords": "Cyril De Graeve, portfolio, création site web, refonte site, freelance, UX, SEO",
+    "title": "Cyril De Graeve | Développeur web freelance à Paris",
+    "description": "Développeur web freelance à Paris. Création et refonte de sites internet, boutiques en ligne et applications métier sur mesure pour les professionnels.",
+    "applications": "Développement d’applications métier sur mesure",
     "footer": "Développeur web freelance à Paris"
   }
 }
